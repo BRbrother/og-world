@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OG WORLD | Admin Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --gold: #d6ad55;
+  --black: #080808;
+  --panel: #151515;
+  --border: #292929;
+  --muted: #999;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #101010;
+  border-right: 1px solid var(--border);
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: bold;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+}
+
+.admin-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 35px;
+}
+
+.nav-item {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 5px 0;
+  background: transparent;
+  border: 0;
+  color: #ccc;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #292215;
+  color: var(--gold);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.admin-user {
+  color: var(--gold);
+  border: 1px solid var(--border);
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+
+.stat-card h2 {
+  color: var(--gold);
+  font-size: 27px;
+  margin: 0;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+th { color: var(--gold); }
+
+td { color: #ddd; }
+
+.action-btn {
+  background: var(--gold);
+  color: #111;
+  border: 0;
+  padding: 8px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 2px;
+}
+
+.reject-btn {
+  background: #a83232;
+  color: white;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #292215;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+select, input {
+  background: #101010;
+  color: white;
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+@media(max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+  .admin-layout { display: block; }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .admin-label { margin-bottom: 10px; }
+
+  .nav-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .nav-item {
+    white-space: nowrap;
+    width: auto;
+  }
+
+  .main { padding: 17px; }
+
+  .topbar h1 { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <div class="brand">OG WORLD</div>
+    <div class="admin-label">ADMIN CONTROL PANEL</div>
+
+    <div class="nav-list">
+      <button class="nav-item active" onclick="showSection('dashboard',this)">▦ Dashboard</button>
+      <button class="nav-item" onclick="showSection('orders',this)">▤ All Orders</button>
+      <button class="nav-item" onclick="showSection('payments',this)">₹ Payment Verification</button>
+      <button class="nav-item" onclick="showSection('customers',this)">♙ Customers</button>
+      <button class="nav-item" onclick="showSection('products',this)">◇ Products</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <h1 id="page-title">Dashboard Overview</h1>
+      <div class="admin-user">Administrator</div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+
+      <div class="stats">
+        <div class="stat-card">
+          <p>Total Orders</p>
+          <h2 id="total-orders">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Total Sales (Approved)</p>
+          <h2 id="total-sales">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Pending Payments</p>
+          <h2 id="pending-payments">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Confirmed Orders</p>
+          <h2 id="confirmed-orders">0</h2>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Recent Orders</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ALL ORDERS -->
+    <section id="orders" class="section">
+      <div class="panel">
+        <h2>All Orders</h2>
+        <div class="toolbar">
+          <input id="order-search" placeholder="Search Order ID / Customer"
+                 oninput="renderOrders()">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Order Status</th>
+                <th>Update</th>
+              </tr>
+            </thead>
+            <tbody id="all-orders"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="payments" class="section">
+      <div class="panel">
+        <h2>Payment Verification</h2>
+        <p style="color:#999;font-size:13px;">
+          Customer UTR aur payment details ko apne bank/UPI records se
+          verify karne ke baad hi approve karein.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>UTR</th>
+                <th>Payment Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="payment-orders"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customers" class="section">
+      <div class="panel">
+        <h2>Customer Records</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Total Orders</th>
+              </tr>
+            </thead>
+            <tbody id="customer-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+      <div class="panel">
+        <h2>Product Management</h2>
+        <p style="color:#999;">
+          Product add, edit, delete aur stock management ka interface
+          Supabase integration ke next phase mein activate hoga.
+        </p>
+        <p style="color:var(--gold);">
+          Product Management — Coming Soon
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const ORDER_KEY = "ogworld_orders";
+
+function getOrders() {
+  try {
+    const data = JSON.parse(localStorage.getItem(ORDER_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveOrders(orders) {
+  localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
+  renderAdmin();
+}
+
+function formatMoney(amount) {
+  return "₹" + Number(amount || 0).toLocaleString("en-IN");
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function getCustomer(order) {
+  return order.customer || {};
+}
+
+function getCustomerName(order) {
+  const c = getCustomer(order);
+  return c.name || "Customer";
+}
+
+function getCustomerPhone(order) {
+  const c = getCustomer(order);
+  return c.phone || "-";
+}
+
+function getCustomerEmail(order) {
+  const c = getCustomer(order);
+  return c.email || "-";
+}
+
+function getAmount(order) {
+  return Number(order.amount || order.total || 0);
+}
+
+function renderDashboard() {
+  const orders = getOrders();
+
+  const pending = orders.filter(o =>
+    o.paymentStatus === "PENDING"
+  );
+
+  const approved = orders.filter(o =>
+    o.paymentStatus === "APPROVED"
+  );
+
+  const confirmed = orders.filter(o =>
+    o.orderStatus === "CONFIRMED"
+  );
+
+  document.getElementById("total-orders").textContent = orders.length;
+
+  document.getElementById("total-sales").textContent =
+    formatMoney(approved.reduce((sum, o) => sum + getAmount(o), 0));
+
+  document.getElementById("pending-payments").textContent = pending.length;
+
+  document.getElementById("confirmed-orders").textContent = confirmed.length;
+
+  document.getElementById("recent-orders").innerHTML =
+    orders.slice().reverse().slice(0, 5).map(o => `
+      <tr>
+        <td>${safe(o.orderId)}</td>
+        <td>${safe(getCustomerName(o))}</td>
+        <td>${formatMoney(getAmount(o))}</td>
+        <td><span class="status">${safe(o.paymentStatus || "PENDING")}</span></td>
+        <td>${safe(o.orderStatus || "PAYMENT_PENDING")}</td>
+      </tr>
+    `).join("") || emptyRow(5, "No orders yet");
+}
+
+function renderOrders() {
+  const search = (document.getElementById("order-search")?.value || "")
+    .toLowerCase();
+
+  const orders = getOrders().filter(o =>
+    String(o.orderId || "").toLowerCase().includes(search) ||
+    getCustomerName(o).toLowerCase().includes(search)
+  );
+
+  document.getElementById("all-orders").innerHTML =
+    orders.slice().reverse().map((o, index) => `
+      <tr>
+        <td>${safe(o.orderId)}</td>
+        <td>${safe(getCustomerName(o))}</td>
+        <td>${safe(getCustomerPhone(o))}</td>
+        <td>${formatMoney(getAmount(o))}</td>
+        <td>${safe(o.paymentStatus || "PENDING")}</td>
+        <td>${safe(o.orderStatus || "PAYMENT_PENDING")}</td>
+        <td>
+          <select onchange="updateOrderStatus('${safe(o.orderId)}',this.value)">
+            ${["PAYMENT_PENDING","CONFIRMED","PROCESSING","SHIPPED","DELIVERED","CANCELLED"]
+              .map(s => `<option value="${s}" ${o.orderStatus === s ? "selected" : ""}>${s}</option>`)
+              .join("")}
+          </select>
+        </td>
+      </tr>
+    `).join("") || emptyRow(7, "No orders found");
+}
+
+function renderPayments() {
+  const orders = getOrders().filter(o =>
+    o.paymentStatus !== "APPROVED" &&
+    o.paymentStatus !== "REJECTED"
+  );
+
+  document.getElementById("payment-orders").innerHTML =
+    orders.slice().reverse().map(o => `
+      <tr>
+        <td>${safe(o.orderId)}</td>
+        <td>${safe(getCustomerName(o))}</td>
+        <td>${formatMoney(getAmount(o))}</td>
+        <td>${safe(o.utr || "-")}</td>
+        <td>${safe(o.paymentStatus || "PENDING")}</td>
+        <td>
+          <button class="action-btn"
+            onclick="verifyPayment('${safe(o.orderId)}','APPROVED')">
+            Approve
+          </button>
+          <button class="action-btn reject-btn"
+            onclick="verifyPayment('${safe(o.orderId)}','REJECTED')">
+            Reject
+          </button>
+        </td>
+      </tr>
+    `).join("") || emptyRow(6, "No pending payments");
+}
+
+function renderCustomers() {
+  const orders = getOrders();
+  const customers = {};
+
+  orders.forEach(o => {
+    const phone = getCustomerPhone(o);
+    const key = phone === "-" ? getCustomerName(o) : phone;
+
+    if (!customers[key]) {
+      customers[key] = {
+        name: getCustomerName(o),
+        phone,
+        email: getCustomerEmail(o),
+        count: 0
+      };
+    }
+
+    customers[key].count++;
+  });
+
+  document.getElementById("customer-list").innerHTML =
+    Object.values(customers).map(c => `
+      <tr>
+        <td>${safe(c.name)}</td>
+        <td>${safe(c.phone)}</td>
+        <td>${safe(c.email)}</td>
+        <td>${c.count}</td>
+      </tr>
+    `).join("") || emptyRow(4, "No customers yet");
+}
+
+function emptyRow(columns, message) {
+  return `<tr><td colspan="${columns}" class="empty">${message}</td></tr>`;
+}
+
+function verifyPayment(orderId, status) {
+  const orders = getOrders();
+  const order = orders.find(o => String(o.orderId) === String(orderId));
+
+  if (!order) return alert("Order not found.");
+
+  const message = status === "APPROVED"
+    ? "Have you verified this payment in your bank/UPI account?"
+    : "Are you sure you want to reject this payment?";
+
+  if (!confirm(message)) return;
+
+  order.paymentStatus = status;
+
+  if (status === "APPROVED") {
+    order.orderStatus = "CONFIRMED";
+  } else {
+    order.orderStatus = "PAYMENT_REJECTED";
+  }
+
+  saveOrders(orders);
+  alert("Demo status updated. Supabase integration is still pending.");
+}
+
+function updateOrderStatus(orderId, status) {
+  const orders = getOrders();
+  const order = orders.find(o => String(o.orderId) === String(orderId));
+
+  if (!order) return;
+
+  order.orderStatus = status;
+  saveOrders(orders);
+}
+
+function showSection(id, button) {
+  document.querySelectorAll(".section").forEach(s =>
+    s.classList.remove("active")
+  );
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  const titles = {
+    dashboard: "Dashboard Overview",
+    orders: "All Orders",
+    payments: "Payment Verification",
+    customers: "Customer Management",
+    products: "Product Management"
+  };
+
+  document.getElementById("page-title").textContent = titles[id];
+  renderAdmin();
+}
+
+function renderAdmin() {
+  renderDashboard();
+  renderOrders();
+  renderPayments();
+  renderCustomers();
+}
+
+renderAdmin();
+</script>
+
+</body>
+</html>

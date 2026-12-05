@@ -6,315 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
   <meta name="description" content="OG WORLD - Discover fashion, beauty and lifestyle.">
+
   <title>OG WORLD | Own Your Style</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    :root {
-      --black: #080808;
-      --gold: #d4af37;
-      --white: #ffffff;
-      --gray: #999999;
-      --card: #151515;
-    }
-
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: Arial, sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      cursor: pointer;
-      font: inherit;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: #080808;
-      border-bottom: 1px solid #292929;
-    }
-
-    .topbar {
-      text-align: center;
-      padding: 9px;
-      background: var(--gold);
-      color: #000;
-      font-size: 12px;
-      font-weight: bold;
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 6%;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: 3px;
-    }
-
-    .logo span {
-      color: var(--gold);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .nav-icons {
-      display: flex;
-      gap: 17px;
-      font-size: 20px;
-    }
-
-    .hero {
-      min-height: 540px;
-      padding: 90px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, #080808 15%, #080808bb 55%, #08080833),
-        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600")
-        center/cover;
-    }
-
-    .hero-content {
-      max-width: 570px;
-    }
-
-    .hero small {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-weight: bold;
-    }
-
-    .hero h1 {
-      font-size: clamp(42px, 7vw, 75px);
-      line-height: 1.05;
-      margin: 20px 0;
-    }
-
-    .hero h1 span {
-      color: var(--gold);
-    }
-
-    .hero p {
-      color: #ccc;
-      line-height: 1.8;
-      margin-bottom: 30px;
-    }
-
-    .gold-btn {
-      display: inline-block;
-      background: var(--gold);
-      color: #000;
-      padding: 15px 32px;
-      border: none;
-      font-weight: bold;
-      transition: .3s;
-    }
-
-    .gold-btn:hover {
-      background: #fff;
-      transform: translateY(-3px);
-    }
-
-    section {
-      padding: 65px 6%;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-
-    .section-heading small {
-      color: var(--gold);
-      letter-spacing: 3px;
-    }
-
-    .section-heading h2 {
-      font-size: 32px;
-      margin-top: 12px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .category {
-      position: relative;
-      height: 260px;
-      overflow: hidden;
-      background: var(--card);
-    }
-
-    .category img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: .4s;
-      opacity: .75;
-    }
-
-    .category:hover img {
-      transform: scale(1.08);
-    }
-
-    .category h3 {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      font-size: 22px;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .product {
-      background: var(--card);
-      border: 1px solid #292929;
-      padding-bottom: 18px;
-    }
-
-    .product img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-    }
-
-    .product-info {
-      padding: 15px;
-    }
-
-    .product-info h3 {
-      font-size: 16px;
-      margin-bottom: 10px;
-    }
-
-    .price {
-      color: var(--gold);
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-
-    .product button {
-      width: 100%;
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 11px;
-    }
-
-    .product button:hover {
-      background: var(--gold);
-      color: #000;
-    }
-
-    .banner {
-      text-align: center;
-      background: #17130a;
-      border-top: 1px solid #463817;
-      border-bottom: 1px solid #463817;
-      padding: 65px 20px;
-    }
-
-    .banner h2 {
-      font-size: 35px;
-      color: var(--gold);
-      margin-bottom: 15px;
-    }
-
-    .banner p {
-      color: #ccc;
-      margin-bottom: 25px;
-    }
-
-    footer {
-      padding: 45px 6%;
-      background: #050505;
-      border-top: 1px solid #292929;
-      text-align: center;
-    }
-
-    footer .logo {
-      margin-bottom: 15px;
-    }
-
-    footer p {
-      color: var(--gray);
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    .copyright {
-      margin-top: 25px;
-      border-top: 1px solid #292929;
-      padding-top: 20px;
-    }
-
-    @media(max-width: 800px) {
-      .nav-links {
-        display: none;
-      }
-
-      .categories,
-      .products {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .category {
-        height: 190px;
-      }
-
-      .product img {
-        height: 190px;
-      }
-
-      .navbar {
-        padding: 15px 4%;
-      }
-
-      section {
-        padding: 45px 4%;
-      }
-    }
-
-    @media(max-width: 380px) {
-      .products,
-      .categories {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -325,28 +20,43 @@
   </div>
 
   <nav class="navbar">
-    <a href="index.html" class="logo">OG<span>WORLD</span></a>
 
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#categories">Categories</a>
-      <a href="#products">Products</a>
-      <a href="#about">About Us</a>
-    </div>
+    <a href="index.html" class="logo">
+      OG<span>WORLD</span>
+    </a>
+
+    <button class="menu-btn" aria-label="Open menu">☰</button>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop All</a></li>
+      <li><a href="products.html?category=Men">Men Wear</a></li>
+      <li><a href="products.html?category=Women">Women Wear</a></li>
+      <li><a href="products.html?category=Sports">Sports Wear</a></li>
+      <li><a href="products.html?category=Beauty">Beauty & Care</a></li>
+    </ul>
 
     <div class="nav-icons">
       <a href="search.html" aria-label="Search">⌕</a>
       <a href="wishlist.html" aria-label="Wishlist">♡</a>
-      <a href="cart.html" aria-label="Cart">🛒</a>
+
+      <a href="cart.html">
+        🛒 Cart
+        <span class="cart-count">0</span>
+      </a>
+
       <a href="profile.html" aria-label="Profile">♙</a>
     </div>
+
   </nav>
 </header>
 
 <main>
 
-  <div class="hero" id="home">
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
     <div class="hero-content">
+
       <small>WELCOME TO THE WORLD OF STYLE</small>
 
       <h1>
@@ -360,13 +70,17 @@
         Welcome to OG WORLD.
       </p>
 
-      <a href="#products" class="gold-btn">
+      <a href="products.html" class="gold-btn">
         EXPLORE COLLECTION →
       </a>
-    </div>
-  </div>
 
+    </div>
+  </section>
+
+
+  <!-- CATEGORY SECTION -->
   <section id="categories">
+
     <div class="section-heading">
       <small>EXPLORE COLLECTIONS</small>
       <h2>SHOP BY CATEGORY</h2>
@@ -374,30 +88,42 @@
 
     <div class="categories">
 
-      <a href="category.html?name=men" class="category">
-        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=600" alt="Men Fashion">
+      <a href="products.html?category=Men" class="category">
+        <img
+          src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=600"
+          alt="Men Fashion">
         <h3>Men Wear</h3>
       </a>
 
-      <a href="category.html?name=women" class="category">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Women Fashion">
+      <a href="products.html?category=Women" class="category">
+        <img
+          src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+          alt="Women Fashion">
         <h3>Women Wear</h3>
       </a>
 
-      <a href="category.html?name=sports" class="category">
-        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Sports Wear">
+      <a href="products.html?category=Sports" class="category">
+        <img
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
+          alt="Sports Wear">
         <h3>Sports Wear</h3>
       </a>
 
-      <a href="category.html?name=beauty" class="category">
-        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty">
+      <a href="products.html?category=Beauty" class="category">
+        <img
+          src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"
+          alt="Beauty Products">
         <h3>Beauty & Care</h3>
       </a>
 
     </div>
+
   </section>
 
+
+  <!-- FEATURED PRODUCTS -->
   <section id="products">
+
     <div class="section-heading">
       <small>HANDPICKED FOR YOU</small>
       <h2>FEATURED PRODUCTS</h2>
@@ -405,91 +131,145 @@
 
     <div class="products">
 
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Classic T Shirt">
-        <div class="product-info">
-          <h3>Classic Premium T-Shirt</h3>
-          <div class="price">₹499</div>
-          <button onclick="addToCart('Classic Premium T-Shirt')">
-            ADD TO CART
-          </button>
-        </div>
+      <!-- PRODUCT 1 -->
+      <div class="product-card" data-id="101">
+
+        <img src="images/product.jpg" alt="Premium T-Shirt">
+
+        <h3>Premium T-Shirt</h3>
+
+        <p class="price">₹499</p>
+
+        <button
+          class="add-to-cart"
+          data-id="101"
+          data-name="Premium T-Shirt"
+          data-price="499"
+          data-image="images/product.jpg">
+          ADD TO CART
+        </button>
+
       </div>
 
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Sports Shoes">
-        <div class="product-info">
-          <h3>Urban Sports Shoes</h3>
-          <div class="price">₹999</div>
-          <button onclick="addToCart('Urban Sports Shoes')">
-            ADD TO CART
-          </button>
-        </div>
+
+      <!-- PRODUCT 2 -->
+      <div class="product-card" data-id="102">
+
+        <img
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+          alt="Urban Sports Shoes">
+
+        <h3>Urban Sports Shoes</h3>
+
+        <p class="price">₹999</p>
+
+        <button
+          class="add-to-cart"
+          data-id="102"
+          data-name="Urban Sports Shoes"
+          data-price="999"
+          data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600">
+          ADD TO CART
+        </button>
+
       </div>
 
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="Watch">
-        <div class="product-info">
-          <h3>Luxury Classic Watch</h3>
-          <div class="price">₹799</div>
-          <button onclick="addToCart('Luxury Classic Watch')">
-            ADD TO CART
-          </button>
-        </div>
+
+      <!-- PRODUCT 3 -->
+      <div class="product-card" data-id="103">
+
+        <img
+          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+          alt="Luxury Classic Watch">
+
+        <h3>Luxury Classic Watch</h3>
+
+        <p class="price">₹799</p>
+
+        <button
+          class="add-to-cart"
+          data-id="103"
+          data-name="Luxury Classic Watch"
+          data-price="799"
+          data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600">
+          ADD TO CART
+        </button>
+
       </div>
 
-      <div class="product">
-        <img src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600" alt="Perfume">
-        <div class="product-info">
-          <h3>Signature Fragrance</h3>
-          <div class="price">₹599</div>
-          <button onclick="addToCart('Signature Fragrance')">
-            ADD TO CART
-          </button>
-        </div>
+
+      <!-- PRODUCT 4 -->
+      <div class="product-card" data-id="104">
+
+        <img
+          src="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600"
+          alt="Signature Fragrance">
+
+        <h3>Signature Fragrance</h3>
+
+        <p class="price">₹599</p>
+
+        <button
+          class="add-to-cart"
+          data-id="104"
+          data-name="Signature Fragrance"
+          data-price="599"
+          data-image="https://images.unsplash.com/photo-1547887538-e3a2f32cb1cc?w=600">
+          ADD TO CART
+        </button>
+
       </div>
 
     </div>
+
+    <div class="section-heading">
+      <a href="products.html" class="gold-btn">
+        VIEW ALL PRODUCTS →
+      </a>
+    </div>
+
   </section>
 
-  <div class="banner" id="about">
+
+  <!-- BRAND BANNER -->
+  <section class="banner" id="about">
+
     <h2>MORE THAN JUST FASHION.</h2>
-    <p>It's your identity. It's your world. It's OG WORLD.</p>
-    <a href="#categories" class="gold-btn">DISCOVER MORE</a>
-  </div>
+
+    <p>
+      It's your identity. It's your world. It's OG WORLD.
+    </p>
+
+    <a href="#categories" class="gold-btn">
+      DISCOVER MORE
+    </a>
+
+  </section>
 
 </main>
 
+
+<!-- FOOTER -->
 <footer>
-  <div class="logo">OG<span>WORLD</span></div>
+
+  <div class="logo">
+    OG<span>WORLD</span>
+  </div>
 
   <p>Own Your Style. Define Your Identity.</p>
+
   <p>Fashion | Beauty | Lifestyle</p>
 
   <div class="copyright">
     <p>© 2026 OG WORLD. All Rights Reserved.</p>
   </div>
+
 </footer>
 
-<script>
-  function addToCart(productName) {
-    let cart = JSON.parse(
-      localStorage.getItem("ogworld_cart") || "[]"
-    );
 
-    cart.push({
-      name: productName,
-      quantity: 1
-    });
-
-    localStorage.setItem(
-      "ogworld_cart",
-      JSON.stringify(cart)
-    );
-
-    alert(productName + " added to cart!");
-  }
-</script>
+<!-- MAIN JAVASCRIPT -->
+<script src="script.js"></script>
+<script type="module" src="supabase.js"></script>
 
 </body>
 </html>

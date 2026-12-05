@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop All Products | OG WORLD</title>
+    <meta name="description" content="Explore fashion, beauty, sportswear and lifestyle products at OG WORLD.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .shop-header {
+            padding: 55px 5%;
+            text-align: center;
+            background: linear-gradient(120deg, #201a0e, #080808);
+            border-bottom: 1px solid rgba(214,173,85,.2);
+        }
+
+        .shop-header h1 {
+            font-size: 40px;
+            color: #d6ad55;
+        }
+
+        .shop-header p {
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .shop-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .shop-tools .search-box {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .shop-tools select {
+            padding: 12px;
+            background: #181818;
+            color: white;
+            border: 1px solid #d6ad55;
+            border-radius: 4px;
+        }
+
+        .shop-layout {
+            padding: 45px 0;
+        }
+
+        .shop-category-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .shop-category-links a {
+            border: 1px solid #d6ad55;
+            color: #d6ad55;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .shop-category-links a:hover {
+            background: #d6ad55;
+            color: #080808;
+        }
+
+        .no-products {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: #aaa;
+            grid-column: 1 / -1;
+        }
+
+        @media(max-width:600px) {
+            .shop-header h1 {
+                font-size: 30px;
+            }
+
+            .shop-tools {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .shop-tools .search-box {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">OG WORLD</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="products.html?category=Men">Men</a></li>
+                <li><a href="products.html?category=Women">Women</a></li>
+                <li><a href="products.html?category=Sports">Sports</a></li>
+                <li><a href="products.html?category=Beauty">Beauty</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="cart.html">
+                    🛒 <span class="cart-count">0</span>
+                </a>
+                <a href="profile.html">👤</a>
+            </div>
+
+            <button class="menu-btn" aria-label="Open menu"
+                aria-expanded="false">☰</button>
+
+        </nav>
+    </header>
+
+    <!-- PAGE TITLE -->
+    <section class="shop-header">
+        <h1>Explore <span>OG WORLD</span></h1>
+        <p>Discover Your Style. Define Your World.</p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <main class="container shop-layout">
+
+        <div class="shop-tools">
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="search"
+                    class="search-input"
+                    id="productSearch"
+                    placeholder="Search your favourite products..."
+                    aria-label="Search products">
+            </div>
+
+            <select id="sortProducts" aria-label="Sort products">
+                <option value="default">Sort By: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+
+        <!-- CATEGORY LINKS -->
+        <div class="shop-category-links">
+            <a href="products.html">All Products</a>
+            <a href="products.html?category=Men">Men Wear</a>
+            <a href="products.html?category=Women">Women Wear</a>
+            <a href="products.html?category=Sports">Sports Wear</a>
+            <a href="products.html?category=Beauty">Beauty & Care</a>
+        </div>
+
+        <div class="section-heading">
+            <h2>Our <span>Collection</span></h2>
+            <p>Find something that matches your personality.</p>
+        </div>
+
+        <p id="productCount" style="color:#aaa;margin-bottom:18px;">
+            Showing 8 products
+        </p>
+
+        <div class="product-grid" id="productsGrid">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card" data-category="Men">
+                <span class="product-badge">NEW</span>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+                         alt="Classic men's T-shirt" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Classic Men's T-Shirt</h3>
+                    <p>Men Wear</p>
+                    <div class="price">₹499</div>
+                    <button class="add-to-cart"
+                        data-id="OG001"
+                        data-name="Classic Men's T-Shirt"
+                        data-price="499">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card" data-category="Women">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600"
+                         alt="Women's fashion dress" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Elegant Women's Dress</h3>
+                    <p>Women Wear</p>
+                    <div class="price">₹899</div>
+                    <button class="add-to-cart"
+                        data-id="OG002"
+                        data-name="Elegant Women's Dress"
+                        data-price="899">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card" data-category="Sports">
+                <span class="product-badge">POPULAR</span>
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600"
+                         alt="Sports running shoes" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Running Sports Shoes</h3>
+                    <p>Sports Wear</p>
+                    <div class="price">₹1,299</div>
+                    <button class="add-to-cart"
+                        data-id="OG003"
+                        data-name="Running Sports Shoes"
+                        data-price="1299">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 4 -->
+            <div class="product-card" data-category="Beauty">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+                         alt="Beauty skincare products" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Daily Skincare Set</h3>
+                    <p>Beauty & Care</p>
+                    <div class="price">₹599</div>
+                    <button class="add-to-cart"
+                        data-id="OG004"
+                        data-name="Daily Skincare Set"
+                        data-price="599">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 5 -->
+            <div class="product-card" data-category="Men">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+                         alt="Men's winter jacket" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Premium Winter Jacket</h3>
+                    <p>Men Wear</p>
+                    <div class="price">₹1,499</div>
+                    <button class="add-to-cart"
+                        data-id="OG005"
+                        data-name="Premium Winter Jacket"
+                        data-price="1499">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 6 -->
+            <div class="product-card" data-category="Women">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                         alt="Fashion sneakers" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Casual Fashion Sneakers</h3>
+                    <p>Women Wear</p>
+                    <div class="price">₹999</div>
+                    <button class="add-to-cart"
+                        data-id="OG006"
+                        data-name="Casual Fashion Sneakers"
+                        data-price="999">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 7 -->
+            <div class="product-card" data-category="Sports">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600"
+                         alt="Fitness sports equipment" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Fitness Training Gear</h3>
+                    <p>Sports Wear</p>
+                    <div class="price">₹799</div>
+                    <button class="add-to-cart"
+                        data-id="OG007"
+                        data-name="Fitness Training Gear"
+                        data-price="799">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRODUCT 8 -->
+            <div class="product-card" data-category="Beauty">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600"
+                         alt="Makeup beauty products" loading="lazy">
+                </div>
+                <div class="product-info">
+                    <h3>Beauty Essentials Kit</h3>
+                    <p>Beauty & Care</p>
+                    <div class="price">₹699</div>
+                    <button class="add-to-cart"
+                        data-id="OG008"
+                        data-name="Beauty Essentials Kit"
+                        data-price="699">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <div class="no-products" id="noProducts">
+                <h3>No Products Found</h3>
+                <p>Try searching with another product name.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>OG WORLD</h3>
+                <p>Discover Your Style. Define Your World.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="cart.html">My Cart</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <a href="products.html?category=Men">Men Wear</a>
+                <a href="products.html?category=Women">Women Wear</a>
+                <a href="products.html?category=Sports">Sports Wear</a>
+                <a href="products.html?category=Beauty">Beauty & Care</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <span class="current-year"></span> OG WORLD. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- PAGE-SPECIFIC FILTER AND SORT -->
+    <script>
+        const grid = document.getElementById("productsGrid");
+        const cards = Array.from(grid.querySelectorAll(".product-card"));
+        const search = document.getElementById("productSearch");
+        const sort = document.getElementById("sortProducts");
+        const count = document.getElementById("productCount");
+        const empty = document.getElementById("noProducts");
+
+        const params = new URLSearchParams(window.location.search);
+        const selectedCategory = params.get("category");
+
+        function updateProducts() {
+            const query = search.value.toLowerCase().trim();
+            const sortValue = sort.value;
+
+            let visibleCards = cards.filter(card => {
+                const name = card.querySelector("h3").textContent.toLowerCase();
+                const category = card.dataset.category || "";
+
+                const matchesSearch = name.includes(query) ||
+                    category.toLowerCase().includes(query);
+
+                const matchesCategory = !selectedCategory ||
+                    category.toLowerCase() === selectedCategory.toLowerCase();
+
+                return matchesSearch && matchesCategory;
+            });
+
+            if (sortValue === "low") {
+                visibleCards.sort((a, b) =>
+                    getPrice(a) - getPrice(b));
+            } else if (sortValue === "high") {
+                visibleCards.sort((a, b) =>
+                    getPrice(b) - getPrice(a));
+            } else if (sortValue === "name") {
+                visibleCards.sort((a, b) =>
+                    a.querySelector("h3").textContent.localeCompare(
+                        b.querySelector("h3").textContent
+                    ));
+            }
+
+            cards.forEach(card => card.style.display = "none");
+
+            visibleCards.forEach(card => {
+                card.style.display = "";
+                grid.insertBefore(card, empty);
+            });
+
+            count.textContent = `Showing ${visibleCards.length} products`;
+            empty.style.display = visibleCards.length ? "none" : "block";
+        }
+
+        function getPrice(card) {
+            const button = card.querySelector(".add-to-cart");
+            return Number(button.dataset.price || 0);
+        }
+
+        search.addEventListener("input", updateProducts);
+        sort.addEventListener("change", updateProducts);
+
+        updateProducts();
+    </script>
+
+</body>
+</html>

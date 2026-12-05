@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+    <meta name="description" content="Your OG WORLD shopping cart.">
+
+    <title>My Cart | OG WORLD</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cart-page {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .cart-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .cart-heading h1 {
+            color: var(--gold);
+            font-size: 34px;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .cart-products,
+        .cart-summary {
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 22px;
+        }
+
+        .cart-product {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 18px;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .cart-product:last-child {
+            border-bottom: none;
+        }
+
+        .cart-product img {
+            width: 100px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 5px;
+            background: #222;
+        }
+
+        .cart-product h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .cart-product-price {
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-control button {
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            font-size: 18px;
+        }
+
+        .quantity-control span {
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: transparent;
+            border: none;
+            color: #ff6868;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .remove-btn:hover {
+            text-decoration: underline;
+        }
+
+        .item-total {
+            color: var(--gold);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .cart-summary h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 14px 0;
+            color: #ccc;
+        }
+
+        .summary-total {
+            border-top: 1px solid #444;
+            padding-top: 18px;
+            margin-top: 18px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: var(--gold);
+            color: #080808;
+            border: 1px solid var(--gold);
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .checkout-btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            color: var(--gold);
+            margin-top: 20px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 55px 20px;
+            background: var(--dark-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .empty-cart h2 {
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .empty-cart p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 750px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-page {
+                margin: 30px auto;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .cart-products,
+            .cart-summary {
+                padding: 13px;
+            }
+
+            .cart-product {
+                grid-template-columns: 75px 1fr;
+                gap: 12px;
+            }
+
+            .cart-product img {
+                width: 75px;
+                height: 90px;
+            }
+
+            .item-total {
+                grid-column: 2;
+            }
+
+            .cart-heading h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="topbar">
+        WELCOME TO OG WORLD - OWN YOUR STYLE
+    </div>
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            OG<span>WORLD</span>
+        </a>
+
+        <button class="menu-btn" aria-label="Open menu">☰</button>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop All</a></li>
+            <li><a href="products.html?category=Men">Men Wear</a></li>
+            <li><a href="products.html?category=Women">Women Wear</a></li>
+            <li><a href="products.html?category=Sports">Sports Wear</a></li>
+            <li><a href="products.html?category=Beauty">Beauty & Care</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <a href="wishlist.html" aria-label="Wishlist">♡</a>
+            <a href="cart.html">
+                🛒 Cart <span class="cart-count">0</span>
+            </a>
+            <a href="profile.html" aria-label="Profile">♙</a>
+        </div>
+
+    </nav>
+</header>
+
+
+<main class="cart-page">
+
+    <div class="cart-heading">
+        <small style="color:var(--gold); letter-spacing:3px;">
+            YOUR SHOPPING BAG
+        </small>
+        <h1>MY CART</h1>
+        <p style="color:#aaa;">Review your selected products</p>
+    </div>
+
+    <div id="cart-content"></div>
+
+</main>
+
+
+<footer>
+    <div class="logo">OG<span>WORLD</span></div>
+
+    <p>Own Your Style. Define Your Identity.</p>
+    <p>Fashion | Beauty | Lifestyle</p>
+
+    <div class="copyright">
+        <p>© 2026 OG WORLD. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+<script src="script.js"></script>
+
+<script>
+    const CART_KEY = "ogworld_cart";
+
+    function getCartItems() {
+        try {
+            const cart = JSON.parse(
+                localStorage.getItem(CART_KEY) || "[]"
+            );
+            return Array.isArray(cart) ? cart : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveCartItems(cart) {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+
+        document.querySelectorAll(".cart-count").forEach(element => {
+            element.textContent = cart.reduce(
+                (total, item) => total + Number(item.quantity || 1),
+                0
+            );
+        });
+    }
+
+    function formatPrice(price) {
+        return "₹" + Number(price || 0).toLocaleString("en-IN");
+    }
+
+    function renderCart() {
+        const cart = getCartItems();
+        const container = document.getElementById("cart-content");
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="empty-cart">
+                    <h2>Your Cart is Empty!</h2>
+                    <p>You haven't added any products yet.</p>
+                    <a href="products.html" class="gold-btn">
+                        START SHOPPING →
+                    </a>
+                </div>
+            `;
+
+            saveCartItems(cart);
+            return;
+        }
+
+        let subtotal = 0;
+        let totalQuantity = 0;
+
+        const productsHTML = cart.map((item, index) => {
+            const price = Number(item.price || 0);
+            const quantity = Math.max(1, Number(item.quantity || 1));
+            const itemTotal = price * quantity;
+
+            subtotal += itemTotal;
+            totalQuantity += quantity;
+
+            const name = String(item.name || item.title || "Product");
+            const image = String(item.image || item.image_url || "images/product.jpg");
+
+            return `
+                <div class="cart-product">
+
+                    <img
+                        src="${escapeHTML(image)}"
+                        alt="${escapeHTML(name)}"
+                        onerror="this.src='images/product.jpg'"
+                    >
+
+                    <div>
+                        <h3>${escapeHTML(name)}</h3>
+
+                        <div class="cart-product-price">
+                            ${formatPrice(price)}
+                        </div>
+
+                        <div class="quantity-control">
+                            <button onclick="changeQuantity(${index}, -1)">−</button>
+                            <span>${quantity}</span>
+                            <button onclick="changeQuantity(${index}, 1)">+</button>
+                        </div>
+
+                        <button
+                            class="remove-btn"
+                            onclick="removeItem(${index})">
+                            Remove
+                        </button>
+                    </div>
+
+                    <div class="item-total">
+                        ${formatPrice(itemTotal)}
+                    </div>
+
+                </div>
+            `;
+        }).join("");
+
+        container.innerHTML = `
+            <div class="cart-layout">
+
+                <div class="cart-products">
+                    <h2 style="color:var(--gold); margin-bottom:10px;">
+                        Your Items (${totalQuantity})
+                    </h2>
+
+                    ${productsHTML}
+
+                    <a href="products.html" class="continue-shopping">
+                        ← Continue Shopping
+                    </a>
+                </div>
+
+                <div class="cart-summary">
+                    <h2>ORDER SUMMARY</h2>
+
+                    <div class="summary-row">
+                        <span>Items</span>
+                        <span>${totalQuantity}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>${formatPrice(subtotal)}</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span>Calculated at checkout</span>
+                    </div>
+
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>${formatPrice(subtotal)}</span>
+                    </div>
+
+                    <button
+                        class="checkout-btn"
+                        onclick="goToCheckout()">
+                        PROCEED TO CHECKOUT →
+                    </button>
+                </div>
+
+            </div>
+        `;
+
+        saveCartItems(cart);
+    }
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    function changeQuantity(index, change) {
+        const cart = getCartItems();
+
+        if (!cart[index]) return;
+
+        const currentQuantity = Number(cart[index].quantity || 1);
+        const nextQuantity = currentQuantity + change;
+
+        if (nextQuantity < 1) return;
+
+        cart[index].quantity = nextQuantity;
+
+        saveCartItems(cart);
+        renderCart();
+    }
+
+    function removeItem(index) {
+        const cart = getCartItems();
+
+        if (!cart[index]) return;
+
+        cart.splice(index, 1);
+
+        saveCartItems(cart);
+        renderCart();
+    }
+
+    
+function goToCheckout() {
+  const cart = getCartItems();
+
+  if (!cart || cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  window.location.href = "checkout.html";
+}
+
+    renderCart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout | OG WORLD</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --gold: #d6ad55;
+      --black: #080808;
+      --card: #151515;
+      --muted: #aaa;
+      --border: #343434;
+    }
+
+    body {
+      background: var(--black);
+      color: white;
+    }
+
+    .checkout-wrap {
+      max-width: 1150px;
+      margin: 45px auto;
+      padding: 20px;
+    }
+
+    .checkout-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .checkout-heading h1 {
+      color: var(--gold);
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .checkout-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    .checkout-card h2 {
+      color: var(--gold);
+      font-size: 21px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 13px;
+      background: #090909;
+      border: 1px solid #444;
+      color: white;
+      border-radius: 7px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .order-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #333;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 18px;
+      margin-top: 8px;
+      font-size: 19px;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .payment-box {
+      text-align: center;
+    }
+
+    .payment-amount {
+      font-size: 32px;
+      color: var(--gold);
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .upi-id {
+      display: inline-block;
+      padding: 10px 15px;
+      border: 1px dashed var(--gold);
+      border-radius: 7px;
+      margin: 10px 0;
+      color: white;
+      word-break: break-all;
+    }
+
+    .qr-container {
+      background: white;
+      padding: 14px;
+      display: inline-block;
+      border-radius: 12px;
+      margin: 15px auto;
+      min-width: 230px;
+      min-height: 230px;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+      display: block;
+      margin: auto;
+      max-width: 210px;
+      max-height: 210px;
+    }
+
+    .payment-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+
+    .gold-btn {
+      width: 100%;
+      border: none;
+      padding: 15px;
+      border-radius: 7px;
+      background: var(--gold);
+      color: #080808;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .gold-btn:hover {
+      background: #f0c96f;
+    }
+
+    .gold-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .payment-status {
+      padding: 14px;
+      background: #33280e;
+      color: #f2d38a;
+      border: 1px solid #725d2c;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .success-screen {
+      display: none;
+      max-width: 650px;
+      margin: 50px auto;
+      padding: 35px 20px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .success-screen h2 {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .success-screen p {
+      color: #ccc;
+      line-height: 1.7;
+    }
+
+    @media(max-width: 800px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout-wrap {
+        margin: 20px auto;
+        padding: 13px;
+      }
+
+      .checkout-heading h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">OG <span>WORLD</span></a>
+
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="products.html">Shop</a>
+    <a href="cart.html">Cart</a>
+  </nav>
+
+  <a href="cart.html">
+    🛒 <span class="cart-count">0</span>
+  </a>
+</header>
+
+<main class="checkout-wrap" id="checkout-main">
+
+  <div class="checkout-heading">
+    <h1>Complete Your Order</h1>
+    <p style="color:#aaa;">Your style. Your choice. Your OG WORLD.</p>
+  </div>
+
+  <div class="checkout-grid">
+
+    <!-- CUSTOMER DETAILS -->
+    <section>
+
+      <div class="checkout-card">
+        <h2>01. Delivery Information</h2>
+
+        <form id="checkout-form">
+
+          <div class="field">
+            <label>Full Name *</label>
+            <input name="name" type="text" required
+              placeholder="Enter your full name">
+          </div>
+
+          <div class="field">
+            <label>Mobile Number *</label>
+            <input name="phone" type="tel" required
+              pattern="[6-9][0-9]{9}" maxlength="10"
+              placeholder="10 digit mobile number">
+          </div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input name="email" type="email"
+              placeholder="Email (optional)">
+          </div>
+
+          <div class="field">
+            <label>Full Delivery Address *</label>
+            <textarea name="address" required
+              placeholder="House no., street, area, landmark"></textarea>
+          </div>
+
+          <div class="field">
+            <label>City *</label>
+            <input name="city" type="text" required>
+          </div>
+
+          <div class="field">
+            <label>State *</label>
+            <input name="state" type="text" required>
+          </div>
+
+          <div class="field">
+            <label>PIN Code *</label>
+            <input name="pincode" type="text" required
+              pattern="[0-9]{6}" maxlength="6">
+          </div>
+
+        </form>
+      </div>
+
+      <!-- PAYMENT -->
+      <div class="checkout-card payment-box">
+
+        <h2>02. Pay Using UPI</h2>
+
+        <p style="color:#bbb;">
+          Scan this QR code using any UPI app.
+        </p>
+
+        <div class="payment-amount" id="qr-amount">₹0</div>
+
+        <div>
+          <span class="upi-id">9256259598@upi</span>
+        </div>
+
+        <div class="qr-container">
+          <div id="qrcode"></div>
+          <p id="qr-error" style="color:#b00020;display:none;">
+            QR could not be generated. Please refresh.
+          </p>
+        </div>
+
+        <p class="payment-note">
+          1. Scan the QR code.<br>
+          2. Verify the amount before paying.<br>
+          3. Complete payment in your UPI app.<br>
+          4. Enter your UTR / Transaction ID below.
+        </p>
+
+        <div class="field" style="text-align:left;">
+          <label>UPI Transaction ID / UTR *</label>
+          <input id="utr" type="text" required
+            placeholder="Enter your payment reference number">
+        </div>
+
+        <div class="payment-status">
+          Payment is manually verified by OG WORLD Admin.
+          Your order will remain pending until approval.
+        </div>
+
+        <button class="gold-btn" id="submit-order">
+          Submit Payment Details
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ORDER SUMMARY -->
+    <aside class="checkout-card">
+      <h2>03. Order Summary</h2>
+
+      <div id="checkout-items"></div>
+
+      <div class="order-line">
+        <span>Subtotal</span>
+        <strong id="subtotal">₹0</strong>
+      </div>
+
+      <div class="order-line">
+        <span>Delivery Charges</span>
+        <strong id="delivery">₹0</strong>
+      </div>
+
+      <div class="order-total">
+        <span>Total Payable</span>
+        <span id="grand-total">₹0</span>
+      </div>
+
+      <p class="payment-note">
+        Final amount is the amount to be paid through the QR code.
+        Delivery charges are currently set to ₹0 and can be configured later.
+      </p>
+    </aside>
+
+  </div>
+</main>
+
+<!-- PENDING CONFIRMATION SCREEN -->
+<section class="success-screen" id="pending-screen">
+  <h2>Payment Submitted!</h2>
+
+  <p>
+    Your order request has been received.<br>
+    Your payment is awaiting manual verification by OG WORLD Admin.
+  </p>
+
+  <h3 id="pending-order-id" style="color:#d6ad55;margin:20px 0;"></h3>
+
+  <div class="payment-status">
+    <strong>ORDER STATUS: PAYMENT PENDING</strong><br>
+    Your order will be confirmed only after payment verification.
+  </div>
+
+  <br>
+  <a href="products.html" class="gold-btn"
+    style="display:block;text-decoration:none;">
+    Continue Shopping
+  </a>
+</section>
+
+<script>
+  const UPI_ID = "9256259598@upi";
+  const PAYEE_NAME = "OG WORLD";
+  const DELIVERY_CHARGE = 0;
+  const CART_KEY = "ogworld_cart";
+
+  let currentCart = [];
+  let currentTotal = 0;
+
+  function getCart() {
+    try {
+      const data = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function money(value) {
+    return "₹" + Number(value).toLocaleString("en-IN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  function renderCheckout() {
+    currentCart = getCart();
+
+    const container = document.getElementById("checkout-items");
+
+    if (!currentCart.length) {
+      container.innerHTML =
+        "<p>Your cart is empty. <a href='products.html'>Shop now</a></p>";
+
+      document.getElementById("submit-order").disabled = true;
+      document.getElementById("qr-amount").textContent = "₹0";
+      return;
+    }
+
+    let subtotal = 0;
+
+    container.innerHTML = currentCart.map(item => {
+      const price = Number(item.price || 0);
+      const quantity = Math.max(1, Number(item.quantity || 1));
+
+      subtotal += price * quantity;
+
+      return `
+        <div class="order-line">
+          <span>${escapeHTML(item.name || item.title || "Product")} × ${quantity}</span>
+          <strong>${money(price * quantity)}</strong>
+        </div>
+      `;
+    }).join("");
+
+    currentTotal = subtotal + DELIVERY_CHARGE;
+
+    document.getElementById("subtotal").textContent = money(subtotal);
+    document.getElementById("delivery").textContent = money(DELIVERY_CHARGE);
+    document.getElementById("grand-total").textContent = money(currentTotal);
+    document.getElementById("qr-amount").textContent = money(currentTotal);
+
+    generateQR();
+  }
+
+  function generateQR() {
+    const qrBox = document.getElementById("qrcode");
+    const error = document.getElementById("qr-error");
+
+    qrBox.innerHTML = "";
+    error.style.display = "none";
+
+    if (!window.QRCode || currentTotal <= 0) {
+      error.style.display = "block";
+      return;
+    }
+
+    const upiLink = new URL("upi://pay");
+    upiLink.searchParams.set("pa", UPI_ID);
+    upiLink.searchParams.set("pn", PAYEE_NAME);
+    upiLink.searchParams.set("am", currentTotal.toFixed(2));
+    upiLink.searchParams.set("cu", "INR");
+    upiLink.searchParams.set("tn", "OG WORLD Order Payment");
+
+    try {
+      new QRCode(qrBox, {
+        text: upiLink.toString(),
+        width: 210,
+        height: 210,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } catch (error) {
+      document.getElementById("qr-error").style.display = "block";
+    }
+  }
+
+  document.getElementById("submit-order").addEventListener("click", function() {
+    const form = document.getElementById("checkout-form");
+
+    if (!currentCart.length) {
+      alert("Your cart is empty.");
+      return;
+    }
+
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    const utr = document.getElementById("utr").value.trim();
+
+    if (utr.length < 6) {
+      alert("Please enter a valid UTR / Transaction ID.");
+      return;
+    }
+
+    const formData = new FormData(form);
+
+    const order = {
+      orderId: "OG" + Date.now(),
+      customer: Object.fromEntries(formData.entries()),
+      items: currentCart,
+      upiId: UPI_ID,
+      amount: Number(currentTotal.toFixed(2)),
+      utr: utr,
+      paymentStatus: "PENDING",
+      orderStatus: "PAYMENT_PENDING",
+      createdAt: new Date().toISOString()
+    };
+
+    /*
+      FRONTEND DEMO ONLY:
+      This stores the pending order in this browser.
+      Supabase integration will be added next.
+      No admin alert or cross-device order storage yet.
+    */
+
+    const existingOrders = JSON.parse(
+      localStorage.getItem("ogworld_orders") || "[]"
+    );
+
+    existingOrders.push(order);
+
+    localStorage.setItem("ogworld_orders", JSON.stringify(existingOrders));
+    localStorage.setItem("ogworld_last_order", JSON.stringify(order));
+
+    localStorage.removeItem(CART_KEY);
+
+    document.getElementById("checkout-main").style.display = "none";
+    document.getElementById("pending-screen").style.display = "block";
+    document.getElementById("pending-order-id").textContent =
+      "Order ID: " + order.orderId;
+
+    window.scrollTo(0, 0);
+  });
+
+  renderCheckout();
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
