@@ -1023,17 +1023,32 @@
 
                     <div class="home-product-image">
 
-                        <img
-                            src="${escapeHTML(getImage(product))}"
-                            alt="${escapeHTML(product.name)}"
-                            loading="lazy"
-                            onerror="this.src='https://placehold.co/600x600/151515/d6ad55?text=OG+WORLD'">
+    <a
+        href="product-details.html?id=${encodeURIComponent(product.id)}"
+        class="product-detail-link"
+        aria-label="View ${escapeHTML(product.name)} details">
 
-                    </div>
+        <img
+            src="${escapeHTML(getImage(product))}"
+            alt="${escapeHTML(product.name)}"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/600x600/151515/d6ad55?text=OG+WORLD'">
+
+    </a>
+
+</div>
 
                     <div class="home-product-info">
 
-                        <h3>${escapeHTML(product.name)}</h3>
+                        <h3>
+    <a
+        href="product-details.html?id=${encodeURIComponent(product.id)}"
+        class="product-title-link">
+
+        ${escapeHTML(product.name)}
+
+    </a>
+</h3>
 
                         <p class="home-product-category">
                             ${escapeHTML(product.category || "Collection")}
@@ -1134,4 +1149,3 @@
 
 </body>
 </html>
-,

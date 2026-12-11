@@ -836,16 +836,33 @@
                         `}
 
                         <div class="og-product-image">
-                            <img
-                                src="${escapeHTML(image)}"
-                                alt="${escapeHTML(product.name)}"
-                                loading="lazy"
-                                onerror="this.src='https://placehold.co/600x600/151515/d6ad55?text=OG+WORLD'">
-                        </div>
+
+    <a
+        href="product-details.html?id=${encodeURIComponent(product.id)}"
+        class="product-detail-link"
+        aria-label="View ${escapeHTML(product.name)} details">
+
+        <img
+            src="${escapeHTML(image)}"
+            alt="${escapeHTML(product.name)}"
+            loading="lazy"
+            onerror="this.src='https://placehold.co/600x600/151515/d6ad55?text=OG+WORLD'">
+
+    </a>
+
+</div>
 
                         <div class="og-product-info">
 
-                            <h3>${escapeHTML(product.name)}</h3>
+                            <h3>
+    <a
+        href="product-details.html?id=${encodeURIComponent(product.id)}"
+        class="product-title-link">
+
+        ${escapeHTML(product.name)}
+
+    </a>
+</h3>
 
                             <p class="og-product-category">
                                 ${escapeHTML(product.category || "Collection")}
@@ -1016,4 +1033,4 @@
 
 </body>
 </html>
-,
+

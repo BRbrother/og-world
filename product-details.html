@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Product Details | OG WORLD</title>
+  <meta name="description" content="Explore product details and shop at OG WORLD.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="topbar">WELCOME TO OG WORLD - OWN YOUR STYLE</div>
+  <nav class="navbar">
+    <a href="index.html" class="logo">OG<span>WORLD</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Shop All</a></li>
+      <li><a href="products.html?category=Men%20Wear">Men Wear</a></li>
+      <li><a href="products.html?category=Women%20Wear">Women Wear</a></li>
+      <li><a href="products.html?category=Sports%20Wear">Sports Wear</a></li>
+      <li><a href="products.html?category=Beauty">Beauty</a></li>
+    </ul>
+
+    <div class="nav-icons">
+      <a href="cart.html">🛒 Cart <span class="cart-count">0</span></a>
+      <a href="profile.html">♙</a>
+    </div>
+  </nav>
+</header>
+
+<main class="detail-shell">
+
+  <div class="detail-breadcrumb">
+    <a href="index.html">Home</a> /
+    <a href="products.html">Shop</a> /
+    Product Details
+  </div>
+
+  <div id="productDetail" class="detail-message">
+    Loading product details...
+  </div>
+
+  <!-- SHOPPING BENEFITS -->
+  <section class="detail-benefits">
+    <div class="detail-benefit">
+      <span class="benefit-icon">🚚</span>
+      <strong>Free Delivery</strong>
+      <span>Delivery offer</span>
+    </div>
+
+    <div class="detail-benefit">
+      <span class="benefit-icon">↩️</span>
+      <strong>Easy Returns</strong>
+      <span>As per return policy</span>
+    </div>
+
+    <div class="detail-benefit">
+      <span class="benefit-icon">⚡</span>
+      <strong>Fast Delivery</strong>
+      <span>Dispatch as per availability</span>
+    </div>
+
+    <div class="detail-benefit">
+      <span class="benefit-icon">✦</span>
+      <strong>Quality Product</strong>
+      <span>Carefully listed by OG WORLD</span>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="recommend-section">
+    <div class="recommend-heading">
+      <div>
+        <h2>Best Sellers</h2>
+        <p>Popular picks from the OG WORLD collection</p>
+      </div>
+    </div>
+    <div class="recommend-row" id="bestSellerRow">
+      <p class="detail-message">Loading...</p>
+    </div>
+  </section>
+
+  <!-- SUGGESTED PRODUCTS -->
+  <section class="recommend-section">
+    <div class="recommend-heading">
+      <div>
+        <h2>Suggested Products</h2>
+        <p>More from this collection</p>
+      </div>
+    </div>
+    <div class="recommend-row" id="suggestedRow">
+      <p class="detail-message">Loading...</p>
+    </div>
+  </section>
+
+  <!-- YOU MAY ALSO LIKE -->
+  <section class="recommend-section">
+    <div class="recommend-heading">
+      <div>
+        <h2>You May Also Like</h2>
+        <p>Discover something new</p>
+      </div>
+    </div>
+    <div class="recommend-row" id="alsoLikeRow">
+      <p class="detail-message">Loading...</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-column">
+      <h3>OG WORLD</h3>
+      <p>Discover Your Style. Define Your World.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="cart.html">My Cart</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Customer Support</h3>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a href="products.html?category=Fashion">Fashion</a>
+      <a href="products.html?category=Beauty">Beauty</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © <span class="current-year"></span> OG WORLD. All Rights Reserved.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script type="module" src="supabase.js"></script>
+
+<script type="module">
+
+const root = document.getElementById('productDetail');
+const productId = new URLSearchParams(location.search).get('id');
+
+const money = value =>
+  '₹' + Number(value || 0).toLocaleString('en-IN', {
+    maximumFractionDigits: 2
+  });
+
+const esc = value =>
+  String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+
+const imageOf = p =>
+  Array.isArray(p.image_urls) && p.image_urls.length
+    ? p.image_urls[0]
+    : 'https://placehold.co/700x700/151515/d6ad55?text=OG+WORLD';
+
+const optionsOf = p =>
+  p.variants && Array.isArray(p.variants.options)
+    ? p.variants.options
+    : [];
+
+let dbProduct = null;
+let selectedVariation = null;
+let galleryImages = [];
+
+async function getDB() {
+  for (let i = 0; i < 100; i++) {
+    if (window.supabase && typeof window.supabase.from === 'function') {
+      return window.supabase;
+    }
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+
+  throw new Error('Supabase client not found. Please check supabase.js.');
+}
+
+function stockFor(p, v) {
+  if (v) return Math.max(0, Number(v.stock || 0));
+
+  if (p.inventory_mode === 'own_inventory') {
+    return Math.max(0, Number(p.stock_quantity || 0));
+  }
+
+  return p.supplier_direct_delivery_verified === true ? 1 : 0;
+}
+
+function activePrice() {
+  return selectedVariation
+    ? Number(selectedVariation.price || dbProduct.selling_price || 0)
+    : Number(dbProduct.selling_price || 0);
+}
+
+function renderDetail() {
+  const opts = optionsOf(dbProduct);
+
+  const available = opts.length
+    ? opts.some(v => Number(v.stock || 0) > 0)
+    : stockFor(dbProduct, null) > 0;
+
+  const stock = stockFor(dbProduct, selectedVariation);
+  const mrp = Number(dbProduct.mrp || 0);
+  const price = activePrice();
+
+  root.innerHTML = `
+    <div class="detail-main">
+
+      <div class="detail-gallery">
+        <img
+          id="detailMainImage"
+          class="detail-main-image"
+          src="${esc(galleryImages[0] || imageOf(dbProduct))}"
+          alt="${esc(dbProduct.name)}">
+
+        <div class="detail-thumbnails">
+          ${galleryImages.map((src, i) => `
+            <img
+              class="detail-thumb ${i === 0 ? 'active' : ''}"
+              src="${esc(src)}"
+              data-gallery-index="${i}"
+              alt="${esc(dbProduct.name)} image ${i + 1}">
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="detail-info">
+        <p class="detail-category">
+          ${esc(dbProduct.category || 'OG WORLD Collection')}
+        </p>
+
+        <h1>${esc(dbProduct.name)}</h1>
+
+        <div class="detail-price-line">
+          <span class="detail-price">${money(price)}</span>
+
+          ${mrp > price ? `
+            <span class="detail-mrp">${money(mrp)}</span>
+            <span class="gold-text">
+              ${Math.round((mrp - price) * 100 / mrp)}% OFF
+            </span>
+          ` : ''}
+        </div>
+
+        <p class="detail-description">
+          ${esc(dbProduct.description || 'Product details will be updated soon.')}
+        </p>
+
+        ${opts.length ? `
+          <p class="detail-variation-label">Select Variation</p>
+
+          <div class="detail-variation-list">
+            ${opts.map(v => `
+              <button
+                type="button"
+                class="detail-variation ${
+                  selectedVariation && selectedVariation.name === v.name
+                    ? 'selected'
+                    : ''
+                }"
+                data-variation="${esc(v.name)}"
+                ${Number(v.stock || 0) <= 0 ? 'disabled' : ''}>
+                ${esc(v.name)}
+                ${Number(v.stock || 0) <= 0 ? ' (Out of stock)' : ''}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <p class="detail-stock ${stock <= 0 ? 'out' : ''}">
+          ${stock > 0 ? 'In Stock' : 'Currently Unavailable'}
+        </p>
+
+        <div class="detail-buy-row">
+          <button
+            type="button"
+            class="detail-add"
+            id="detailAdd"
+            ${!available || stock <= 0 ? 'disabled' : ''}>
+            ${stock > 0 ? 'ADD TO CART' : 'OUT OF STOCK'}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+function cardHTML(p) {
+  return `
+    <article class="recommend-card">
+
+      <a href="product-details.html?id=${encodeURIComponent(p.id)}">
+        <img
+          src="${esc(imageOf(p))}"
+          alt="${esc(p.name)}"
+          loading="lazy">
+      </a>
+
+      <div class="recommend-card-body">
+        <h3>${esc(p.name)}</h3>
+        <p class="rec-price">${money(p.selling_price)}</p>
+
+        <a
+          class="rec-view"
+          href="product-details.html?id=${encodeURIComponent(p.id)}">
+          VIEW PRODUCT
+        </a>
+      </div>
+
+    </article>
+  `;
+}
+
+function fillRow(id, items) {
+  const el = document.getElementById(id);
+
+  el.innerHTML = items.length
+    ? items.map(cardHTML).join('')
+    : '<p class="detail-message">More products coming soon.</p>';
+}
+
+function setupRows(all) {
+  const others = all.filter(
+    p => String(p.id) !== String(dbProduct.id)
+  );
+
+  const same = others.filter(
+    p => String(p.category || '').toLowerCase() ===
+         String(dbProduct.category || '').toLowerCase()
+  );
+
+  // Temporary catalogue picks until actual sales-ranking data is available.
+  fillRow('bestSellerRow', others.slice(0, 8));
+
+  fillRow(
+    'suggestedRow',
+    (same.length ? same : others).slice(0, 8)
+  );
+
+  fillRow(
+    'alsoLikeRow',
+    others.slice().reverse().slice(0, 8)
+  );
+}
+
+root.addEventListener('click', event => {
+
+  const thumb = event.target.closest('[data-gallery-index]');
+
+  if (thumb) {
+    const i = Number(thumb.dataset.galleryIndex);
+
+    document.getElementById('detailMainImage').src = galleryImages[i];
+
+    root.querySelectorAll('.detail-thumb').forEach(x => {
+      x.classList.toggle('active', x === thumb);
+    });
+
+    return;
+  }
+
+  const variation = event.target.closest('[data-variation]');
+
+  if (variation && !variation.disabled) {
+    selectedVariation = optionsOf(dbProduct).find(
+      v => String(v.name) === variation.dataset.variation
+    ) || null;
+
+    renderDetail();
+    return;
+  }
+
+  if (event.target.closest('#detailAdd')) {
+
+    const stock = stockFor(dbProduct, selectedVariation);
+
+    if (stock <= 0) {
+      alert('This product is out of stock.');
+      return;
+    }
+
+    const cart = (() => {
+      try {
+        const x = JSON.parse(localStorage.getItem('ogworld_cart') || '[]');
+        return Array.isArray(x) ? x : [];
+      } catch {
+        return [];
+      }
+    })();
+
+    const variationName = selectedVariation
+      ? String(selectedVariation.name)
+      : '';
+
+    const existing = cart.find(
+      x =>
+        String(x.id) === String(dbProduct.id) &&
+        String(x.variation || '') === variationName
+    );
+
+    if (existing) {
+      if (Number(existing.quantity || 1) + 1 > stock) {
+        alert('Available stock limit reached.');
+        return;
+      }
+
+      existing.quantity = Number(existing.quantity || 1) + 1;
+
+    } else {
+
+      cart.push({
+        id: dbProduct.id,
+        name: dbProduct.name,
+        price: activePrice(),
+        quantity: 1,
+        image: imageOf(dbProduct),
+        category: dbProduct.category || '',
+        variation: variationName
+      });
+
+    }
+
+    localStorage.setItem('ogworld_cart', JSON.stringify(cart));
+
+    document.querySelectorAll('.cart-count').forEach(el => {
+      el.textContent = cart.reduce(
+        (n, x) => n + Math.max(1, Number(x.quantity || 1)),
+        0
+      );
+    });
+
+    alert(
+      dbProduct.name +
+      (variationName ? ' (' + variationName + ')' : '') +
+      ' added to cart!'
+    );
+  }
+
+});
+
+async function init() {
+
+  if (!productId) {
+    root.innerHTML = `
+      <div class="detail-message">
+        <h2>Product not selected</h2>
+        <p>Please open a product from the shop.</p>
+        <a class="gold-btn" href="products.html">GO TO SHOP</a>
+      </div>
+    `;
+    return;
+  }
+
+  try {
+
+    const db = await getDB();
+
+    const [
+      { data: product, error: productError },
+      { data: all, error: allError }
+    ] = await Promise.all([
+
+      db.from('products')
+        .select('*')
+        .eq('id', productId)
+        .eq('is_active', true)
+        .maybeSingle(),
+
+      db.from('products')
+        .select('*')
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+
+    ]);
+
+    if (productError) throw productError;
+    if (allError) throw allError;
+
+    if (!product) {
+      root.innerHTML = `
+        <div class="detail-message">
+          <h2>Product not found</h2>
+          <a class="gold-btn" href="products.html">BACK TO SHOP</a>
+        </div>
+      `;
+      return;
+    }
+
+    dbProduct = product;
+
+    galleryImages =
+      Array.isArray(product.image_urls) && product.image_urls.length
+        ? product.image_urls
+        : [imageOf(product)];
+
+    const first = optionsOf(product).find(
+      v => Number(v.stock || 0) > 0
+    );
+
+    selectedVariation = first || null;
+
+    document.title = product.name + ' | OG WORLD';
+
+    renderDetail();
+    setupRows(Array.isArray(all) ? all : []);
+
+  } catch (error) {
+
+    console.error('Product detail error:', error);
+
+    root.innerHTML = `
+      <div class="detail-message">
+        <h2>Unable to load product</h2>
+        <p>${esc(error.message || 'Please try again later.')}</p>
+        <a class="gold-btn" href="products.html">BACK TO SHOP</a>
+      </div>
+    `;
+
+  }
+}
+
+document.querySelectorAll('.current-year').forEach(el => {
+  el.textContent = new Date().getFullYear();
+});
+
+init();
+
+</script>
+</body>
+</html>
