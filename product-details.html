@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,13 +8,489 @@
   <title>Product Details | OG WORLD</title>
   <meta name="description" content="Explore product details and shop at OG WORLD.">
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ==================================
+       OG WORLD PRODUCT DETAIL DESIGN
+    ================================== */
+
+    .detail-shell {
+      width: 100%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 20px 16px 50px;
+      color: #fff;
+    }
+
+    .detail-breadcrumb {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 22px;
+    }
+
+    .detail-breadcrumb a {
+      color: #d6ad55;
+      text-decoration: none;
+    }
+
+    .detail-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
+    }
+
+    .detail-gallery {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .detail-main-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #141414;
+      border: 1px solid rgba(214,173,85,.2);
+      border-radius: 14px;
+    }
+
+    .detail-thumbnails {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .detail-thumb {
+      width: 68px;
+      height: 68px;
+      flex: 0 0 68px;
+      object-fit: cover;
+      background: #171717;
+      border: 1px solid #333;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .detail-thumb.active {
+      border: 2px solid #d6ad55;
+    }
+
+    .detail-info {
+      min-width: 0;
+      padding: 8px 0;
+    }
+
+    .detail-category {
+      color: #d6ad55;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 0 0 10px;
+    }
+
+    .detail-info h1 {
+      color: #fff;
+      font-size: clamp(22px, 3vw, 29px) !important;
+      line-height: 1.3 !important;
+      font-weight: 700;
+      letter-spacing: .2px;
+      margin: 0 0 17px !important;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-price-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0 22px;
+    }
+
+    .detail-price {
+      color: #d6ad55;
+      font-size: 29px;
+      font-weight: 800;
+    }
+
+    .detail-mrp {
+      color: #888;
+      font-size: 15px;
+      text-decoration: line-through;
+    }
+
+    .gold-text {
+      color: #d6ad55;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* DESCRIPTION */
+
+    .detail-description {
+      display: block;
+      width: 100%;
+      margin: 22px 0;
+      padding: 18px;
+      background: linear-gradient(145deg, #181818, #101010);
+      border: 1px solid rgba(214,173,85,.22);
+      border-radius: 12px;
+      text-align: left !important;
+    }
+
+    .description-heading {
+      color: #d6ad55;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .8px;
+      margin: 0 0 15px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(214,173,85,.2);
+    }
+
+    .description-points {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .description-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px;
+      background: #202020;
+      border: 1px solid rgba(255,255,255,.055);
+      border-radius: 9px;
+    }
+
+    .description-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 29px;
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      background: rgba(214,173,85,.13);
+      color: #d6ad55;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .description-point-text {
+      color: #ddd;
+      font-size: 13.5px;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+    .description-paragraph {
+      color: #ddd;
+      font-size: 14px;
+      line-height: 1.85;
+      margin: 0 0 12px;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+    .description-paragraph:last-child {
+      margin-bottom: 0;
+    }
+
+    /* VARIATIONS */
+
+    .detail-variation-label {
+      color: #d6ad55;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 20px 0 10px;
+    }
+
+    .detail-variation-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .detail-variation {
+      padding: 10px 15px;
+      color: #eee;
+      background: #191919;
+      border: 1px solid #444;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .detail-variation.selected {
+      border-color: #d6ad55;
+      color: #d6ad55;
+      background: rgba(214,173,85,.1);
+    }
+
+    .detail-variation:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .detail-stock {
+      color: #42c77a;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 18px 0;
+    }
+
+    .detail-stock.out {
+      color: #ff6464;
+    }
+
+    .detail-buy-row {
+      margin-top: 20px;
+    }
+
+    .detail-add {
+      width: 100%;
+      max-width: 350px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f4d58d, #d6ad55);
+      color: #111;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .detail-add:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 18px rgba(214,173,85,.2);
+    }
+
+    .detail-add:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* SHOPPING BENEFITS */
+
+    .detail-benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 35px 0;
+    }
+
+    .detail-benefit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 18px 10px;
+      text-align: center;
+      background: #151515;
+      border: 1px solid rgba(214,173,85,.2);
+      border-radius: 11px;
+    }
+
+    .benefit-icon {
+      font-size: 25px;
+    }
+
+    .detail-benefit strong {
+      color: #f1d18a;
+      font-size: 13px;
+    }
+
+    .detail-benefit span:last-child {
+      color: #999;
+      font-size: 11px;
+    }
+
+    /* RECOMMENDATIONS */
+
+    .recommend-section {
+      margin: 40px 0;
+    }
+
+    .recommend-heading {
+      margin-bottom: 18px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(214,173,85,.25);
+    }
+
+    .recommend-heading h2 {
+      color: #f4d58d;
+      font-size: 21px;
+      margin: 0 0 5px;
+    }
+
+    .recommend-heading p {
+      color: #999;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .recommend-row {
+      display: grid;
+      grid-auto-columns: minmax(165px, 205px);
+      grid-auto-flow: column;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 2px 15px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .recommend-card {
+      min-width: 0;
+      overflow: hidden;
+      background: #151515;
+      border: 1px solid rgba(214,173,85,.17);
+      border-radius: 11px;
+      scroll-snap-align: start;
+    }
+
+    .recommend-card > a:first-child {
+      display: block;
+    }
+
+    .recommend-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: #222;
+    }
+
+    .recommend-card-body {
+      padding: 12px;
+    }
+
+    .recommend-card h3 {
+      color: #fff;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 39px;
+      margin: 0 0 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .rec-price {
+      color: #d6ad55;
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .rec-view {
+      display: block;
+      padding: 9px;
+      text-align: center;
+      color: #111;
+      background: #d6ad55;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .detail-message {
+      padding: 30px 15px;
+      color: #aaa;
+      text-align: center;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 700px) {
+      .detail-shell {
+        padding: 15px 12px 35px;
+      }
+
+      .detail-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .detail-main-image {
+        max-height: 430px;
+      }
+
+      .detail-info {
+        padding: 0 2px;
+      }
+
+      .detail-info h1 {
+        font-size: 22px !important;
+        line-height: 1.35 !important;
+        margin: 0 0 13px !important;
+      }
+
+      .detail-price {
+        font-size: 25px;
+      }
+
+      .detail-description {
+        padding: 14px;
+        margin: 18px 0;
+      }
+
+      .description-heading {
+        font-size: 15px;
+      }
+
+      .description-point {
+        padding: 10px;
+        gap: 9px;
+      }
+
+      .description-point-text {
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .detail-benefits {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+        margin: 25px 0;
+      }
+
+      .detail-benefit {
+        padding: 15px 7px;
+      }
+
+      .recommend-section {
+        margin: 32px 0;
+      }
+
+      .recommend-heading h2 {
+        font-size: 18px;
+      }
+
+      .recommend-row {
+        grid-auto-columns: 155px;
+        gap: 11px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
   <div class="topbar">WELCOME TO OG WORLD - OWN YOUR STYLE</div>
+
   <nav class="navbar">
     <a href="index.html" class="logo">OG<span>WORLD</span></a>
+
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
 
     <ul class="nav-links">
@@ -45,7 +522,9 @@
   </div>
 
   <!-- SHOPPING BENEFITS -->
+
   <section class="detail-benefits">
+
     <div class="detail-benefit">
       <span class="benefit-icon">🚚</span>
       <strong>Free Delivery</strong>
@@ -69,15 +548,15 @@
       <strong>Quality Product</strong>
       <span>Carefully listed by OG WORLD</span>
     </div>
+
   </section>
 
   <!-- BEST SELLERS -->
+
   <section class="recommend-section">
     <div class="recommend-heading">
-      <div>
-        <h2>Best Sellers</h2>
-        <p>Popular picks from the OG WORLD collection</p>
-      </div>
+      <h2>Best Sellers</h2>
+      <p>Popular picks from the OG WORLD collection</p>
     </div>
     <div class="recommend-row" id="bestSellerRow">
       <p class="detail-message">Loading...</p>
@@ -85,12 +564,11 @@
   </section>
 
   <!-- SUGGESTED PRODUCTS -->
+
   <section class="recommend-section">
     <div class="recommend-heading">
-      <div>
-        <h2>Suggested Products</h2>
-        <p>More from this collection</p>
-      </div>
+      <h2>Suggested Products</h2>
+      <p>More from this collection</p>
     </div>
     <div class="recommend-row" id="suggestedRow">
       <p class="detail-message">Loading...</p>
@@ -98,12 +576,11 @@
   </section>
 
   <!-- YOU MAY ALSO LIKE -->
+
   <section class="recommend-section">
     <div class="recommend-heading">
-      <div>
-        <h2>You May Also Like</h2>
-        <p>Discover something new</p>
-      </div>
+      <h2>You May Also Like</h2>
+      <p>Discover something new</p>
     </div>
     <div class="recommend-row" id="alsoLikeRow">
       <p class="detail-message">Loading...</p>
@@ -114,6 +591,7 @@
 
 <footer>
   <div class="footer-content">
+
     <div class="footer-column">
       <h3>OG WORLD</h3>
       <p>Discover Your Style. Define Your World.</p>
@@ -138,6 +616,7 @@
       <a href="products.html?category=Fashion">Fashion</a>
       <a href="products.html?category=Beauty">Beauty</a>
     </div>
+
   </div>
 
   <div class="footer-bottom">
@@ -181,16 +660,21 @@ let dbProduct = null;
 let selectedVariation = null;
 let galleryImages = [];
 
+/* WAIT FOR SUPABASE */
+
 async function getDB() {
   for (let i = 0; i < 100; i++) {
     if (window.supabase && typeof window.supabase.from === 'function') {
       return window.supabase;
     }
+
     await new Promise(resolve => setTimeout(resolve, 50));
   }
 
   throw new Error('Supabase client not found. Please check supabase.js.');
 }
+
+/* STOCK */
 
 function stockFor(p, v) {
   if (v) return Math.max(0, Number(v.stock || 0));
@@ -202,13 +686,85 @@ function stockFor(p, v) {
   return p.supplier_direct_delivery_verified === true ? 1 : 0;
 }
 
+/* PRICE */
+
 function activePrice() {
   return selectedVariation
     ? Number(selectedVariation.price || dbProduct.selling_price || 0)
     : Number(dbProduct.selling_price || 0);
 }
 
+/* FORMAT DESCRIPTION INTO CARDS */
+
+function formatDescription(description) {
+
+  const text = String(
+    description || 'Product details will be updated soon.'
+  ).trim();
+
+  /*
+    Recognizes:
+    1. Point one
+    2. Point two
+    3) Point three
+
+    Works even if points are saved in one long paragraph.
+  */
+
+  const regex = /(?:^|\s)(\d{1,2})[.)]\s+/g;
+  const matches = [...text.matchAll(regex)];
+
+  if (matches.length >= 2) {
+
+    const points = [];
+
+    for (let i = 0; i < matches.length; i++) {
+
+      const start = matches[i].index + matches[i][0].length;
+      const end = i + 1 < matches.length
+        ? matches[i + 1].index
+        : text.length;
+
+      const content = text.slice(start, end).trim();
+
+      if (content) {
+        points.push(content);
+      }
+    }
+
+    return `
+      <div class="description-points">
+        ${points.map((point, index) => `
+          <div class="description-point">
+            <span class="description-number">
+              ${String(index + 1).padStart(2, '0')}
+            </span>
+
+            <div class="description-point-text">
+              ${esc(point)}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  /* Normal paragraph formatting */
+
+  return text
+    .split(/\n+/)
+    .map(part => part.trim())
+    .filter(Boolean)
+    .map(part => `
+      <p class="description-paragraph">${esc(part)}</p>
+    `)
+    .join('');
+}
+
+/* PRODUCT DETAIL RENDER */
+
 function renderDetail() {
+
   const opts = optionsOf(dbProduct);
 
   const available = opts.length
@@ -220,9 +776,13 @@ function renderDetail() {
   const price = activePrice();
 
   root.innerHTML = `
+
     <div class="detail-main">
 
+      <!-- PRODUCT GALLERY -->
+
       <div class="detail-gallery">
+
         <img
           id="detailMainImage"
           class="detail-main-image"
@@ -230,6 +790,7 @@ function renderDetail() {
           alt="${esc(dbProduct.name)}">
 
         <div class="detail-thumbnails">
+
           ${galleryImages.map((src, i) => `
             <img
               class="detail-thumb ${i === 0 ? 'active' : ''}"
@@ -237,10 +798,15 @@ function renderDetail() {
               data-gallery-index="${i}"
               alt="${esc(dbProduct.name)} image ${i + 1}">
           `).join('')}
+
         </div>
+
       </div>
 
+      <!-- PRODUCT INFORMATION -->
+
       <div class="detail-info">
+
         <p class="detail-category">
           ${esc(dbProduct.category || 'OG WORLD Collection')}
         </p>
@@ -248,24 +814,41 @@ function renderDetail() {
         <h1>${esc(dbProduct.name)}</h1>
 
         <div class="detail-price-line">
+
           <span class="detail-price">${money(price)}</span>
 
           ${mrp > price ? `
             <span class="detail-mrp">${money(mrp)}</span>
+
             <span class="gold-text">
               ${Math.round((mrp - price) * 100 / mrp)}% OFF
             </span>
           ` : ''}
+
         </div>
 
-        <p class="detail-description">
-          ${esc(dbProduct.description || 'Product details will be updated soon.')}
-        </p>
+        <!-- FORMATTED DESCRIPTION -->
+
+        <div class="detail-description">
+
+          <h2 class="description-heading">
+            PRODUCT DESCRIPTION
+          </h2>
+
+          ${formatDescription(dbProduct.description)}
+
+        </div>
+
+        <!-- VARIATIONS -->
 
         ${opts.length ? `
-          <p class="detail-variation-label">Select Variation</p>
+
+          <p class="detail-variation-label">
+            SELECT VARIATION
+          </p>
 
           <div class="detail-variation-list">
+
             ${opts.map(v => `
               <button
                 type="button"
@@ -276,59 +859,91 @@ function renderDetail() {
                 }"
                 data-variation="${esc(v.name)}"
                 ${Number(v.stock || 0) <= 0 ? 'disabled' : ''}>
+
                 ${esc(v.name)}
-                ${Number(v.stock || 0) <= 0 ? ' (Out of stock)' : ''}
+
+                ${Number(v.stock || 0) <= 0
+                  ? ' (Out of stock)'
+                  : ''}
+
               </button>
             `).join('')}
+
           </div>
+
         ` : ''}
 
+        <!-- STOCK -->
+
         <p class="detail-stock ${stock <= 0 ? 'out' : ''}">
-          ${stock > 0 ? 'In Stock' : 'Currently Unavailable'}
+          ${stock > 0 ? '✓ In Stock' : 'Currently Unavailable'}
         </p>
 
+        <!-- ADD TO CART -->
+
         <div class="detail-buy-row">
+
           <button
             type="button"
             class="detail-add"
             id="detailAdd"
             ${!available || stock <= 0 ? 'disabled' : ''}>
+
             ${stock > 0 ? 'ADD TO CART' : 'OUT OF STOCK'}
+
           </button>
+
         </div>
 
       </div>
+
     </div>
+
   `;
 }
 
+/* RECOMMENDATION PRODUCT CARD */
+
 function cardHTML(p) {
+
   return `
     <article class="recommend-card">
 
       <a href="product-details.html?id=${encodeURIComponent(p.id)}">
+
         <img
           src="${esc(imageOf(p))}"
           alt="${esc(p.name)}"
           loading="lazy">
+
       </a>
 
       <div class="recommend-card-body">
+
         <h3>${esc(p.name)}</h3>
-        <p class="rec-price">${money(p.selling_price)}</p>
+
+        <p class="rec-price">
+          ${money(p.selling_price)}
+        </p>
 
         <a
           class="rec-view"
           href="product-details.html?id=${encodeURIComponent(p.id)}">
+
           VIEW PRODUCT
+
         </a>
+
       </div>
 
     </article>
   `;
 }
 
+/* FILL RECOMMENDATION ROW */
+
 function fillRow(id, items) {
+
   const el = document.getElementById(id);
 
   el.innerHTML = items.length
@@ -336,18 +951,29 @@ function fillRow(id, items) {
     : '<p class="detail-message">More products coming soon.</p>';
 }
 
+/* RECOMMENDATION LOGIC */
+
 function setupRows(all) {
+
   const others = all.filter(
     p => String(p.id) !== String(dbProduct.id)
   );
 
   const same = others.filter(
-    p => String(p.category || '').toLowerCase() ===
-         String(dbProduct.category || '').toLowerCase()
+    p =>
+      String(p.category || '').toLowerCase() ===
+      String(dbProduct.category || '').toLowerCase()
   );
 
-  // Temporary catalogue picks until actual sales-ranking data is available.
-  fillRow('bestSellerRow', others.slice(0, 8));
+  /*
+    These are catalogue-based suggestions for now.
+    Actual best-seller ranking requires order/sales data.
+  */
+
+  fillRow(
+    'bestSellerRow',
+    others.slice(0, 8)
+  );
 
   fillRow(
     'suggestedRow',
@@ -360,11 +986,16 @@ function setupRows(all) {
   );
 }
 
+/* PRODUCT PAGE INTERACTIONS */
+
 root.addEventListener('click', event => {
+
+  /* IMAGE THUMBNAIL */
 
   const thumb = event.target.closest('[data-gallery-index]');
 
   if (thumb) {
+
     const i = Number(thumb.dataset.galleryIndex);
 
     document.getElementById('detailMainImage').src = galleryImages[i];
@@ -376,16 +1007,22 @@ root.addEventListener('click', event => {
     return;
   }
 
+  /* SELECT VARIATION */
+
   const variation = event.target.closest('[data-variation]');
 
   if (variation && !variation.disabled) {
+
     selectedVariation = optionsOf(dbProduct).find(
       v => String(v.name) === variation.dataset.variation
     ) || null;
 
     renderDetail();
+
     return;
   }
+
+  /* ADD TO CART */
 
   if (event.target.closest('#detailAdd')) {
 
@@ -396,14 +1033,18 @@ root.addEventListener('click', event => {
       return;
     }
 
-    const cart = (() => {
-      try {
-        const x = JSON.parse(localStorage.getItem('ogworld_cart') || '[]');
-        return Array.isArray(x) ? x : [];
-      } catch {
-        return [];
-      }
-    })();
+    let cart = [];
+
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem('ogworld_cart') || '[]'
+      );
+
+      cart = Array.isArray(saved) ? saved : [];
+
+    } catch {
+      cart = [];
+    }
 
     const variationName = selectedVariation
       ? String(selectedVariation.name)
@@ -416,6 +1057,7 @@ root.addEventListener('click', event => {
     );
 
     if (existing) {
+
       if (Number(existing.quantity || 1) + 1 > stock) {
         alert('Available stock limit reached.');
         return;
@@ -426,6 +1068,7 @@ root.addEventListener('click', event => {
     } else {
 
       cart.push({
+
         id: dbProduct.id,
         name: dbProduct.name,
         price: activePrice(),
@@ -433,17 +1076,25 @@ root.addEventListener('click', event => {
         image: imageOf(dbProduct),
         category: dbProduct.category || '',
         variation: variationName
+
       });
 
     }
 
-    localStorage.setItem('ogworld_cart', JSON.stringify(cart));
+    localStorage.setItem(
+      'ogworld_cart',
+      JSON.stringify(cart)
+    );
+
+    /* UPDATE CART COUNT */
 
     document.querySelectorAll('.cart-count').forEach(el => {
+
       el.textContent = cart.reduce(
         (n, x) => n + Math.max(1, Number(x.quantity || 1)),
         0
       );
+
     });
 
     alert(
@@ -451,20 +1102,31 @@ root.addEventListener('click', event => {
       (variationName ? ' (' + variationName + ')' : '') +
       ' added to cart!'
     );
+
   }
 
 });
 
+/* LOAD PRODUCT */
+
 async function init() {
 
   if (!productId) {
+
     root.innerHTML = `
       <div class="detail-message">
+
         <h2>Product not selected</h2>
+
         <p>Please open a product from the shop.</p>
-        <a class="gold-btn" href="products.html">GO TO SHOP</a>
+
+        <a class="gold-btn" href="products.html">
+          GO TO SHOP
+        </a>
+
       </div>
     `;
+
     return;
   }
 
@@ -494,12 +1156,19 @@ async function init() {
     if (allError) throw allError;
 
     if (!product) {
+
       root.innerHTML = `
         <div class="detail-message">
+
           <h2>Product not found</h2>
-          <a class="gold-btn" href="products.html">BACK TO SHOP</a>
+
+          <a class="gold-btn" href="products.html">
+            BACK TO SHOP
+          </a>
+
         </div>
       `;
+
       return;
     }
 
@@ -519,6 +1188,7 @@ async function init() {
     document.title = product.name + ' | OG WORLD';
 
     renderDetail();
+
     setupRows(Array.isArray(all) ? all : []);
 
   } catch (error) {
@@ -527,21 +1197,33 @@ async function init() {
 
     root.innerHTML = `
       <div class="detail-message">
+
         <h2>Unable to load product</h2>
+
         <p>${esc(error.message || 'Please try again later.')}</p>
-        <a class="gold-btn" href="products.html">BACK TO SHOP</a>
+
+        <a class="gold-btn" href="products.html">
+          BACK TO SHOP
+        </a>
+
       </div>
     `;
 
   }
+
 }
+
+/* FOOTER YEAR */
 
 document.querySelectorAll('.current-year').forEach(el => {
   el.textContent = new Date().getFullYear();
 });
 
+/* START */
+
 init();
 
 </script>
+
 </body>
 </html>
