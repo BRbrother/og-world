@@ -1322,3 +1322,68 @@ footer p {
         gap: 10px;
     }
 }
+/* FIX: Product name overlapping image */
+
+.home-product-card,
+.og-product-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-product-image,
+.og-product-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.home-product-image a,
+.og-product-image a,
+.product-detail-link {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.home-product-image img,
+.og-product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.home-product-info,
+.og-product-info {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #111;
+    z-index: 2;
+}
+
+.home-product-info h3,
+.og-product-info h3 {
+    position: relative;
+    display: block;
+    margin: 0 0 10px;
+    padding: 0;
+    line-height: 1.4;
+    z-index: 2;
+}
+
+.product-title-link {
+    color: #fff;
+    text-decoration: none;
+    display: inline;
+}
+
+.product-title-link:hover {
+    color: #d6ad55;
+}
