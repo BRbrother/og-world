@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | OG WORLD</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .account-container {
+      max-width: 460px;
+      margin: 65px auto;
+      padding: 20px;
+    }
+
+    .account-card {
+      background: #111;
+      border: 1px solid #383027;
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 10px 35px #0008;
+    }
+
+    .account-logo {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      color: #d6ad55;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .account-subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .auth-tabs button {
+      flex: 1;
+      padding: 12px;
+      background: #222;
+      color: #aaa;
+      border: 1px solid #444;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .auth-tabs button.active {
+      background: #d6ad55;
+      color: #080808;
+      border-color: #d6ad55;
+      font-weight: bold;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .form-group input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      background: #080808;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 8px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .form-group input:focus {
+      border-color: #d6ad55;
+    }
+
+    .password-wrap {
+      display: flex;
+      gap: 7px;
+    }
+
+    .password-wrap input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .eye-btn {
+      background: #292929;
+      border: 1px solid #444;
+      color: #d6ad55;
+      border-radius: 8px;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #d6ad55;
+      color: #080808;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      background: #12351e;
+      color: #8ee6a5;
+    }
+
+    .message.error {
+      display: block;
+      background: #3b1717;
+      color: #ffaaaa;
+    }
+
+    .profile-info {
+      display: none;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 75px;
+      height: 75px;
+      background: #d6ad55;
+      color: #080808;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0 auto 15px;
+    }
+
+    .profile-info p {
+      color: #bbb;
+      overflow-wrap: anywhere;
+    }
+
+    .logout-btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #292929;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      color: #d6ad55;
+      text-decoration: none;
+      margin-top: 22px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media(max-width: 500px) {
+      .account-container {
+        margin: 25px auto;
+      }
+
+      .account-card {
+        padding: 25px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="account-container">
+    <section class="account-card">
+
+      <div class="account-logo">OG WORLD</div>
+      <div class="account-subtitle">Your Style. Your World.</div>
+
+      <div id="authSection">
+
+        <div class="auth-tabs">
+          <button id="loginTab" class="active" type="button">
+            Login
+          </button>
+
+          <button id="signupTab" type="button">
+            Create Account
+          </button>
+        </div>
+
+        <form id="authForm">
+
+          <div class="form-group" id="nameGroup">
+            <label>Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="form-group" id="mobileGroup">
+            <label>Mobile Number (Optional)</label>
+            <input
+              type="tel"
+              id="mobile"
+              placeholder="Enter mobile number"
+              autocomplete="tel"
+            >
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+              >
+              <button class="eye-btn" type="button" data-target="password">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" id="confirmGroup">
+            <label>Confirm Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm password"
+                autocomplete="new-password"
+              >
+              <button class="eye-btn" type="button" data-target="confirmPassword">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <button class="submit-btn" id="submitBtn" type="submit">
+            Login
+          </button>
+
+        </form>
+
+        <div id="message" class="message"></div>
+      </div>
+
+      <div id="profileSection" class="profile-info">
+        <div class="profile-avatar" id="avatar">O</div>
+        <h2 id="profileName">Welcome</h2>
+        <p id="profileEmail"></p>
+        <p id="profileMobile"></p>
+        <button class="logout-btn" id="logoutBtn" type="button">
+          Logout
+        </button>
+      </div>
+
+    </section>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </main>
+
+  <script type="module" src="supabase.js"></script>
+
+  <script type="module">
+    const loginTab = document.getElementById("loginTab");
+    const signupTab = document.getElementById("signupTab");
+
+    const authForm = document.getElementById("authForm");
+    const authSection = document.getElementById("authSection");
+    const profileSection = document.getElementById("profileSection");
+
+    const nameGroup = document.getElementById("nameGroup");
+    const mobileGroup = document.getElementById("mobileGroup");
+    const confirmGroup = document.getElementById("confirmGroup");
+
+    const submitBtn = document.getElementById("submitBtn");
+    const message = document.getElementById("message");
+
+    let currentMode = "login";
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "message";
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      clearMessage();
+
+      const isSignup = mode === "signup";
+
+      loginTab.classList.toggle("active", !isSignup);
+      signupTab.classList.toggle("active", isSignup);
+
+      nameGroup.classList.toggle("hidden", !isSignup);
+      mobileGroup.classList.toggle("hidden", !isSignup);
+      confirmGroup.classList.toggle("hidden", !isSignup);
+
+      document.getElementById("fullName").required = isSignup;
+      document.getElementById("confirmPassword").required = isSignup;
+
+      document.getElementById("password").autocomplete =
+        isSignup ? "new-password" : "current-password";
+
+      submitBtn.textContent = isSignup ? "Create Account" : "Login";
+    }
+
+    loginTab.addEventListener("click", () => setMode("login"));
+    signupTab.addEventListener("click", () => setMode("signup"));
+
+    document.querySelectorAll(".eye-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        const input = document.getElementById(button.dataset.target);
+
+        if (input.type === "password") {
+          input.type = "text";
+          button.textContent = "Hide";
+        } else {
+          input.type = "password";
+          button.textContent = "Show";
+        }
+      });
+    });
+
+    
+async function showProfile(user) {
+  const supabase = window.supabase;
+  const metadata = user.user_metadata || {};
+
+  // Existing customer profile check
+  const { data: existingProfile, error: fetchError } =
+    await supabase
+      .from("profiles")
+      .select("*")
+      .eq("id", user.id)
+      .maybeSingle();
+
+  if (fetchError) {
+    showMessage(fetchError.message, "error");
+    return;
+  }
+
+  const profileData = {
+    id: user.id,
+    full_name:
+      metadata.full_name ||
+      existingProfile?.full_name ||
+      "OG WORLD Customer",
+    email: user.email || existingProfile?.email || null,
+    mobile: metadata.mobile || existingProfile?.mobile || null
+  };
+
+  // Save or update customer profile
+  const { error: saveError } = await supabase
+    .from("profiles")
+    .upsert(profileData, { onConflict: "id" });
+
+  if (saveError) {
+    showMessage(saveError.message, "error");
+    return;
+  }
+
+  // Display customer profile
+  authSection.classList.add("hidden");
+  profileSection.style.display = "block";
+
+  document.getElementById("profileName").textContent =
+    profileData.full_name;
+
+  document.getElementById("profileEmail").textContent =
+    profileData.email || "";
+
+  document.getElementById("profileMobile").textContent =
+    profileData.mobile ? "Mobile: " + profileData.mobile : "";
+
+  document.getElementById("avatar").textContent =
+    profileData.full_name.charAt(0).toUpperCase();
+}
+
+
+    function showAuth() {
+      profileSection.style.display = "none";
+      authSection.classList.remove("hidden");
+    }
+
+    authForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+
+      const supabase = window.supabase;
+
+      if (!supabase) {
+        showMessage(
+          "Supabase connection nahi mila. supabase.js check karo.",
+          "error"
+        );
+        return;
+      }
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const fullName = document.getElementById("fullName").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Please wait...";
+
+      try {
+        if (currentMode === "signup") {
+
+          if (fullName.length < 2) {
+            throw new Error("Please enter your full name.");
+          }
+
+          if (password.length < 8) {
+            throw new Error("Password must be at least 8 characters.");
+          }
+
+          if (password !== confirmPassword) {
+            throw new Error("Passwords do not match.");
+          }
+
+          if (mobile && !/^[0-9]{10}$/.test(mobile)) {
+            throw new Error("Enter a valid 10-digit mobile number.");
+          }
+
+          const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+              data: {
+                full_name: fullName,
+                mobile: mobile || null
+              }
+            }
+          });
+
+          if (error) throw error;
+
+          if (data.session && data.user) {
+            await showProfile(data.user);
+            showMessage("Account created successfully!", "success");
+          } else {
+            showMessage(
+              "Account created! Please check your email for the confirmation link, if email verification is enabled.",
+              "success"
+            );
+          }
+
+        } else {
+
+          const { data, error } =
+            await supabase.auth.signInWithPassword({
+              email,
+              password
+            });
+
+          if (error) throw error;
+
+          await showProfile(data.user);
+          showMessage("Login successful!", "success");
+        }
+
+      } catch (error) {
+        showMessage(error.message || "Something went wrong.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent =
+          currentMode === "signup" ? "Create Account" : "Login";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const supabase = window.supabase;
+
+      if (!supabase) return;
+
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+
+      showAuth();
+      setMode("login");
+      showMessage("You have been logged out.", "success");
+    });
+
+    
+async function initializeAuth() {
+  const supabase = window.supabase;
+
+  if (!supabase) {
+    showMessage("Supabase connection failed.", "error");
+    return;
+  }
+
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  const session = data?.session;
+
+  if (session?.user) {
+    await showProfile(session.user);
+  } else {
+    showAuth();
+  }
+
+  supabase.auth.onAuthStateChange(async (event, session) => {
+    if (session?.user) {
+      await showProfile(session.user);
+    } else if (event === "SIGNED_OUT") {
+      showAuth();
+    }
+  });
+}
+
+
+    setMode("login");
+    initializeAuth();
+  </script>
+
+</body>
+</html>
+,

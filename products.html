@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop All Products | OG WORLD</title>
+    <meta name="description" content="Explore fashion, beauty, sportswear and lifestyle products at OG WORLD.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .shop-header {
+            padding: 55px 5%;
+            text-align: center;
+            background: linear-gradient(120deg, #201a0e, #080808);
+            border-bottom: 1px solid rgba(214,173,85,.2);
+        }
+
+        .shop-header h1 {
+            font-size: 40px;
+            color: #d6ad55;
+        }
+
+        .shop-header p {
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .shop-layout {
+            padding: 40px 0;
+        }
+
+        .shop-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .shop-tools .search-box {
+            flex: 1;
+            max-width: 450px;
+        }
+
+        .shop-tools select {
+            padding: 12px;
+            background: #181818;
+            color: white;
+            border: 1px solid #d6ad55;
+            border-radius: 5px;
+        }
+
+        .shop-category-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .shop-category-links a {
+            border: 1px solid #d6ad55;
+            color: #d6ad55;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .shop-category-links a:hover,
+        .shop-category-links a.active {
+            background: #d6ad55;
+            color: #080808;
+        }
+
+        .section-heading {
+            margin-bottom: 12px;
+        }
+
+        #productCount {
+            color: #aaa;
+            margin-bottom: 18px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .og-product-card {
+            position: relative;
+            overflow: hidden;
+            background: #151515;
+            border: 1px solid rgba(214,173,85,.18);
+            border-radius: 10px;
+            transition: .25s;
+        }
+
+        .og-product-card:hover {
+            transform: translateY(-4px);
+            border-color: #d6ad55;
+        }
+
+        .og-product-image {
+            width: 100%;
+            height: 245px;
+            background: #202020;
+            overflow: hidden;
+        }
+
+        .og-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .og-product-info {
+            padding: 15px;
+        }
+
+        .og-product-info h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .og-product-category {
+            color: #aaa;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .og-price-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+
+        .og-price {
+            color: #d6ad55;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .og-mrp {
+            color: #888;
+            font-size: 13px;
+            text-decoration: line-through;
+        }
+
+        .og-variation-title {
+            color: #ccc;
+            font-size: 12px;
+            margin: 12px 0 7px;
+        }
+
+        .og-variations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .og-variation-btn {
+            padding: 7px 11px;
+            color: #ddd;
+            background: #222;
+            border: 1px solid #555;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .og-variation-btn.selected {
+            color: #080808;
+            background: #d6ad55;
+            border-color: #d6ad55;
+        }
+
+        .og-variation-btn:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .og-stock {
+            color: #68c98a;
+            font-size: 12px;
+            margin: 8px 0;
+        }
+
+        .og-stock.out {
+            color: #ff7777;
+        }
+
+        .og-add-cart {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #d6ad55;
+            color: #080808;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .og-add-cart:hover {
+            background: #f0c96f;
+        }
+
+        .og-add-cart:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .og-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            background: #d6ad55;
+            color: #080808;
+            padding: 5px 9px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .no-products,
+        .loading-products,
+        .product-error {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px 15px;
+            color: #aaa;
+        }
+
+        .product-error {
+            color: #ff8888;
+        }
+
+        .cart-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 19px;
+            height: 19px;
+            padding: 0 5px;
+            border-radius: 50px;
+            background: #d6ad55;
+            color: #080808;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .shop-header h1 {
+                font-size: 30px;
+            }
+
+            .shop-tools {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .shop-tools .search-box {
+                max-width: 100%;
+            }
+
+            .shop-tools select {
+                width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .og-product-image {
+                height: 175px;
+            }
+
+            .og-product-info {
+                padding: 10px;
+            }
+
+            .og-product-info h3 {
+                font-size: 14px;
+            }
+
+            .og-price {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                <a href="index.html">OG WORLD</a>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Shop</a></li>
+                <li><a href="products.html?category=Men%20Wear">Men</a></li>
+                <li><a href="products.html?category=Women%20Wear">Women</a></li>
+                <li><a href="products.html?category=Sports%20Wear">Sports</a></li>
+                <li><a href="products.html?category=Beauty">Beauty</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <a href="cart.html">
+                    🛒 <span class="cart-count">0</span>
+                </a>
+                <a href="profile.html">👤</a>
+            </div>
+
+            <button class="menu-btn"
+                    aria-label="Open menu"
+                    aria-expanded="false">☰</button>
+
+        </nav>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="shop-header">
+        <h1>Explore <span>OG WORLD</span></h1>
+        <p>Discover Your Style. Define Your World.</p>
+    </section>
+
+    <main class="container shop-layout">
+
+        <!-- SEARCH AND SORT -->
+        <div class="shop-tools">
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="search"
+                    class="search-input"
+                    id="productSearch"
+                    placeholder="Search your favourite products..."
+                    aria-label="Search products">
+            </div>
+
+            <select id="sortProducts" aria-label="Sort products">
+                <option value="default">Sort By: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+
+        <!-- ALL 12 CATEGORIES -->
+        <div class="shop-category-links" id="categoryLinks">
+            <a href="products.html" data-category="">All Products</a>
+            <a href="products.html?category=Fashion" data-category="Fashion">Fashion</a>
+            <a href="products.html?category=Beauty" data-category="Beauty">Beauty</a>
+            <a href="products.html?category=Skincare" data-category="Skincare">Skincare</a>
+            <a href="products.html?category=Men%20Wear" data-category="Men Wear">Men Wear</a>
+            <a href="products.html?category=Women%20Wear" data-category="Women Wear">Women Wear</a>
+            <a href="products.html?category=Winter%20Collection" data-category="Winter Collection">Winter Collection</a>
+            <a href="products.html?category=Sports%20Wear" data-category="Sports Wear">Sports Wear</a>
+            <a href="products.html?category=Accessories" data-category="Accessories">Accessories</a>
+            <a href="products.html?category=Footwear" data-category="Footwear">Footwear</a>
+            <a href="products.html?category=Jewellery" data-category="Jewellery">Jewellery</a>
+            <a href="products.html?category=Home%20%26%20Living" data-category="Home & Living">Home & Living</a>
+            <a href="products.html?category=Other" data-category="Other">Other</a>
+        </div>
+
+        <!-- HEADING -->
+        <div class="section-heading">
+            <h2>Our <span>Collection</span></h2>
+            <p>Find something that matches your personality.</p>
+        </div>
+
+        <p id="productCount">Loading products...</p>
+
+        <!-- PRODUCTS FROM SUPABASE -->
+        <div class="product-grid" id="productsGrid">
+            <div class="loading-products">
+                <h3>Loading OG WORLD Collection...</h3>
+                <p>Please wait.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+
+            <div class="footer-column">
+                <h3>OG WORLD</h3>
+                <p>Discover Your Style. Define Your World.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="cart.html">My Cart</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <a href="products.html?category=Men%20Wear">Men Wear</a>
+                <a href="products.html?category=Women%20Wear">Women Wear</a>
+                <a href="products.html?category=Sports%20Wear">Sports Wear</a>
+                <a href="products.html?category=Beauty">Beauty</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <span class="current-year"></span> OG WORLD. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- EXISTING SITE SCRIPT -->
+    <script src="script.js"></script>
+
+    <!-- SUPABASE CLIENT -->
+    <script type="module" src="supabase.js"></script>
+
+    <!-- PRODUCTS PAGE LOGIC -->
+    <script type="module">
+
+        const CART_KEY = "ogworld_cart";
+
+        const grid = document.getElementById("productsGrid");
+        const searchInput = document.getElementById("productSearch");
+        const sortSelect = document.getElementById("sortProducts");
+        const productCount = document.getElementById("productCount");
+
+        const params = new URLSearchParams(window.location.search);
+        const selectedCategory = params.get("category") || "";
+
+        let allProducts = [];
+        let visibleProducts = [];
+
+        let selectedVariations = {};
+
+        // -----------------------------
+        // BASIC HELPERS
+        // -----------------------------
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+        }
+
+        function money(value) {
+            return "₹" + Number(value || 0).toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+        }
+
+        function getCart() {
+            try {
+                const cart = JSON.parse(
+                    localStorage.getItem(CART_KEY) || "[]"
+                );
+
+                return Array.isArray(cart) ? cart : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+
+            const total = cart.reduce((sum, item) => {
+                return sum + Math.max(1, Number(item.quantity || 1));
+            }, 0);
+
+            document.querySelectorAll(".cart-count").forEach(element => {
+                element.textContent = total;
+            });
+        }
+
+        function getImage(product) {
+            if (
+                Array.isArray(product.image_urls) &&
+                product.image_urls.length
+            ) {
+                return product.image_urls[0];
+            }
+
+            return "https://placehold.co/600x600/151515/d6ad55?text=OG+WORLD";
+        }
+
+        function getVariationOptions(product) {
+            const variants = product.variants || {};
+
+            if (
+                variants &&
+                Array.isArray(variants.options) &&
+                variants.options.length
+            ) {
+                return variants.options;
+            }
+
+            return [];
+        }
+
+        function getAvailableStock(product, variation) {
+            if (variation) {
+                return Math.max(0, Number(variation.stock || 0));
+            }
+
+            if (product.inventory_mode === "own_inventory") {
+                return Math.max(0, Number(product.stock_quantity || 0));
+            }
+
+            return product.supplier_direct_delivery_verified === true
+                ? 1
+                : 0;
+        }
+
+        function getBasePrice(product) {
+            const options = getVariationOptions(product);
+
+            if (options.length) {
+                const available = options.filter(option =>
+                    Number(option.stock || 0) > 0
+                );
+
+                if (available.length) {
+                    return Math.min(...available.map(option =>
+                        Number(option.price || product.selling_price || 0)
+                    ));
+                }
+            }
+
+            return Number(product.selling_price || 0);
+        }
+
+        function getSelectedVariation(product) {
+            const options = getVariationOptions(product);
+
+            if (!options.length) {
+                return null;
+            }
+
+            const selectedName = selectedVariations[product.id];
+
+            return options.find(option =>
+                String(option.name) === String(selectedName)
+            ) || null;
+        }
+
+        function isProductAvailable(product) {
+            const options = getVariationOptions(product);
+
+            if (options.length) {
+                return options.some(option =>
+                    Number(option.stock || 0) > 0
+                );
+            }
+
+            return getAvailableStock(product, null) > 0;
+        }
+
+        // -----------------------------
+        // WAIT FOR SUPABASE
+        // -----------------------------
+
+        async function getSupabaseClient() {
+            for (let i = 0; i < 100; i++) {
+                if (window.supabase &&
+                    typeof window.supabase.from === "function") {
+                    return window.supabase;
+                }
+
+                await new Promise(resolve => setTimeout(resolve, 50));
+            }
+
+            throw new Error(
+                "Supabase client not found. Check your supabase.js file."
+            );
+        }
+
+        // -----------------------------
+        // LOAD PRODUCTS
+        // -----------------------------
+
+        async function loadProducts() {
+            try {
+                grid.innerHTML = `
+                    <div class="loading-products">
+                        <h3>Loading products...</h3>
+                    </div>
+                `;
+
+                const db = await getSupabaseClient();
+
+                const { data, error } = await db
+                    .from("products")
+                    .select("*")
+                    .eq("is_active", true)
+                    .order("created_at", { ascending: false });
+
+                if (error) {
+                    throw error;
+                }
+
+                allProducts = Array.isArray(data) ? data : [];
+
+                // Default to the first available variation.
+                allProducts.forEach(product => {
+                    const options = getVariationOptions(product);
+
+                    if (options.length) {
+                        const firstAvailable = options.find(option =>
+                            Number(option.stock || 0) > 0
+                        );
+
+                        if (firstAvailable) {
+                            selectedVariations[product.id] =
+                                firstAvailable.name;
+                        }
+                    }
+                });
+
+                updateProducts();
+
+            } catch (error) {
+                console.error("OG WORLD product loading error:", error);
+
+                grid.innerHTML = `
+                    <div class="product-error">
+                        <h3>Unable to Load Products</h3>
+                        <p>${escapeHTML(error.message || "Please try again later.")}</p>
+                        <button class="og-add-cart"
+                            style="max-width:180px"
+                            id="retryProducts">
+                            Try Again
+                        </button>
+                    </div>
+                `;
+
+                productCount.textContent = "Products could not be loaded.";
+
+                document.getElementById("retryProducts")
+                    ?.addEventListener("click", loadProducts);
+            }
+        }
+
+        // -----------------------------
+        // CATEGORY AND SEARCH FILTER
+        // -----------------------------
+
+        function updateProducts() {
+            const query = searchInput.value.toLowerCase().trim();
+            const sortValue = sortSelect.value;
+
+            visibleProducts = allProducts.filter(product => {
+
+                const name = String(product.name || "").toLowerCase();
+                const category = String(product.category || "");
+                const description =
+                    String(product.description || "").toLowerCase();
+
+                const matchesSearch =
+                    name.includes(query) ||
+                    category.toLowerCase().includes(query) ||
+                    description.includes(query);
+
+                const matchesCategory =
+                    !selectedCategory ||
+                    category.toLowerCase() === selectedCategory.toLowerCase();
+
+                return matchesSearch && matchesCategory;
+            });
+
+            if (sortValue === "low") {
+                visibleProducts.sort((a, b) =>
+                    getBasePrice(a) - getBasePrice(b)
+                );
+            }
+
+            if (sortValue === "high") {
+                visibleProducts.sort((a, b) =>
+                    getBasePrice(b) - getBasePrice(a)
+                );
+            }
+
+            if (sortValue === "name") {
+                visibleProducts.sort((a, b) =>
+                    String(a.name || "").localeCompare(String(b.name || ""))
+                );
+            }
+
+            renderProducts();
+            updateActiveCategory();
+        }
+
+        // -----------------------------
+        // ACTIVE CATEGORY
+        // -----------------------------
+
+        function updateActiveCategory() {
+            document.querySelectorAll(
+                "#categoryLinks a"
+            ).forEach(link => {
+
+                const category = link.dataset.category || "";
+
+                link.classList.toggle(
+                    "active",
+                    category.toLowerCase() === selectedCategory.toLowerCase()
+                );
+            });
+        }
+
+        // -----------------------------
+        // RENDER PRODUCTS
+        // -----------------------------
+
+        function renderProducts() {
+            productCount.textContent =
+                `Showing ${visibleProducts.length} products`;
+
+            if (!visibleProducts.length) {
+                grid.innerHTML = `
+                    <div class="no-products">
+                        <h3>No Products Found</h3>
+                        <p>Try another category or search term.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = visibleProducts.map(product => {
+
+                const options = getVariationOptions(product);
+                const selected = getSelectedVariation(product);
+
+                const selectedPrice = selected
+                    ? Number(selected.price || product.selling_price || 0)
+                    : Number(product.selling_price || 0);
+
+                const mrp = Number(product.mrp || 0);
+                const image = getImage(product);
+
+                const available = isProductAvailable(product);
+
+                let stockText = available
+                    ? "Available"
+                    : "Out of Stock";
+
+                let stockClass = available ? "" : "out";
+
+                let variationHTML = "";
+
+                if (options.length) {
+                    variationHTML = `
+                        <div class="og-variation-title">
+                            Select Variation
+                        </div>
+
+                        <div class="og-variations">
+                            ${options.map(option => {
+
+                                const optionName = String(option.name || "");
+                                const isSelected = selected &&
+                                    String(selected.name) === optionName;
+
+                                const optionStock =
+                                    Number(option.stock || 0);
+
+                                return `
+                                    <button
+                                        type="button"
+                                        class="og-variation-btn ${isSelected ? "selected" : ""}"
+                                        data-product-id="${escapeHTML(product.id)}"
+                                        data-variation="${escapeHTML(optionName)}"
+                                        ${optionStock <= 0 ? "disabled" : ""}
+                                        title="${optionStock <= 0 ? "Out of stock" : "Select " + escapeHTML(optionName)}">
+
+                                        ${escapeHTML(optionName)}
+                                        ${optionStock <= 0 ? " (Out)" : ""}
+                                    </button>
+                                `;
+
+                            }).join("")}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <article class="og-product-card"
+                        data-product-id="${escapeHTML(product.id)}">
+
+                        ${available ? `
+                            <span class="og-badge">OG WORLD</span>
+                        ` : `
+                            <span class="og-badge"
+                                style="background:#777;color:white;">
+                                SOLD OUT
+                            </span>
+                        `}
+
+                        <div class="og-product-image">
+                            <img
+                                src="${escapeHTML(image)}"
+                                alt="${escapeHTML(product.name)}"
+                                loading="lazy"
+                                onerror="this.src='https://placehold.co/600x600/151515/d6ad55?text=OG+WORLD'">
+                        </div>
+
+                        <div class="og-product-info">
+
+                            <h3>${escapeHTML(product.name)}</h3>
+
+                            <p class="og-product-category">
+                                ${escapeHTML(product.category || "Collection")}
+                            </p>
+
+                            <div class="og-price-row">
+                                <span class="og-price">
+                                    ${money(selectedPrice)}
+                                </span>
+
+                                ${mrp > selectedPrice ? `
+                                    <span class="og-mrp">
+                                        ${money(mrp)}
+                                    </span>
+                                ` : ""}
+                            </div>
+
+                            ${variationHTML}
+
+                            <p class="og-stock ${stockClass}"
+                                data-stock-for="${escapeHTML(product.id)}">
+                                ${stockText}
+                            </p>
+
+                            <button
+                                type="button"
+                                class="og-add-cart"
+                                data-add-product="${escapeHTML(product.id)}"
+                                ${!available || (options.length && !selected) ? "disabled" : ""}>
+                                ${available ? "Add to Cart" : "Out of Stock"}
+                            </button>
+
+                        </div>
+                    </article>
+                `;
+
+            }).join("");
+        }
+
+        // -----------------------------
+        // VARIATION SELECTION
+        // -----------------------------
+
+        grid.addEventListener("click", function(event) {
+
+            const variationButton = event.target.closest(
+                ".og-variation-btn"
+            );
+
+            if (!variationButton || variationButton.disabled) {
+                return;
+            }
+
+            const productId = variationButton.dataset.productId;
+            const variationName = variationButton.dataset.variation;
+
+            selectedVariations[productId] = variationName;
+
+            renderProducts();
+        });
+
+        // -----------------------------
+        // ADD TO CART
+        // -----------------------------
+
+        function addToCart(productId) {
+
+            const product = allProducts.find(item =>
+                String(item.id) === String(productId)
+            );
+
+            if (!product) {
+                alert("Product not found.");
+                return;
+            }
+
+            const options = getVariationOptions(product);
+            const selected = getSelectedVariation(product);
+
+            if (options.length && !selected) {
+                alert("Please select a variation.");
+                return;
+            }
+
+            const stock = getAvailableStock(product, selected);
+
+            if (stock <= 0) {
+                alert("This product or variation is out of stock.");
+                return;
+            }
+
+            const price = selected
+                ? Number(selected.price || product.selling_price || 0)
+                : Number(product.selling_price || 0);
+
+            const variationName = selected
+                ? String(selected.name)
+                : "";
+
+            const cart = getCart();
+
+            const existingItem = cart.find(item =>
+                String(item.id) === String(product.id) &&
+                String(item.variation || "") === variationName
+            );
+
+            if (existingItem) {
+
+                const nextQuantity =
+                    Number(existingItem.quantity || 1) + 1;
+
+                if (nextQuantity > stock) {
+                    alert("You cannot add more than available stock.");
+                    return;
+                }
+
+                existingItem.quantity = nextQuantity;
+
+            } else {
+
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: price,
+                    quantity: 1,
+                    image: getImage(product),
+                    category: product.category || "",
+                    variation: variationName
+                });
+            }
+
+            saveCart(cart);
+
+            alert(
+                product.name +
+                (variationName ? " (" + variationName + ")" : "") +
+                " added to cart!"
+            );
+        }
+
+        grid.addEventListener("click", function(event) {
+
+            const addButton = event.target.closest("[data-add-product]");
+
+            if (!addButton || addButton.disabled) {
+                return;
+            }
+
+            addToCart(addButton.dataset.addProduct);
+        });
+
+        // -----------------------------
+        // SEARCH AND SORT EVENTS
+        // -----------------------------
+
+        searchInput.addEventListener("input", updateProducts);
+        sortSelect.addEventListener("change", updateProducts);
+
+        // -----------------------------
+        // INITIALIZE
+        // -----------------------------
+
+        updateCartCount();
+        updateActiveCategory();
+        loadProducts();
+
+    </script>
+
+</body>
+</html>
+,
